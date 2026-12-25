@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.180.0"
+  },
+  "scripts": {
+    "build": "esbuild city.mjs --bundle --minify --outfile=city.js",
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>RepoMuseum — Python cities</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b1722;
+        color: #effafb;
+        font: 15px/1.55 system-ui;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 338px;
+        height: 100dvh;
+      }
+      section {
+        position: relative;
+        min-height: 510px;
+        isolation: isolate;
+      }
+      aside {
+        background: #112530;
+        border-left: 1px solid #304853;
+        padding: 28px;
+        overflow: auto;
+        scrollbar-color: #3a5c70 #112530;
+      }
+      header,
+      footer {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        pointer-events: none;
+      }
+      header {
+        top: 5%;
+      }
+      footer {
+        bottom: 4%;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 54px);
+        letter-spacing: -0.05em;
+        margin: 4px 0;
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+      }
+      small,
+      h2,
+      label {
+        display: block;
+        font: bold 11px/1.5 monospace;
+        letter-spacing: 2px;
+        color: #78e5cf;
+        text-transform: uppercase;
+      }
+      h2,
+      label {
+        margin: 20px 0 7px;
+      }
+      label:first-child {
+        margin-top: 0;
+      }
+      a {
+        pointer-events: auto;
+        color: #ffcc88;
+        display: block;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      button,
+      select {
+        pointer-events: auto;
+        cursor: pointer;
+        border: 1px solid #416276;
+        background: #193646;
+        color: white;
+        padding: 10px 12px;
+        border-radius: 7px;
+      }
+      button:hover,
+      select:hover {
+        border-color: #78e5cf;
+      }
+      select {
+        width: 100%;
+      }
+      input {
+        display: block;
+        pointer-events: auto;
+        width: 100%;
+        accent-color: #65e9d5;
+        cursor: pointer;
+        margin: 10px 0 14px;
+      }
+      #detail {
+        color: #ffcc88;
+        font: 13px/1.6 monospace;
+        overflow-wrap: anywhere;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+      }
+      p {
+        margin: 6px 0;
+        color: #bdd3dd;
+        overflow-wrap: anywhere;
+      }
+      #fix a,
+      #tags a {
+        margin: 10px 0;
+        font-size: 13px;
+      }
+      #play {
+        background: #78e5cf;
+        color: #091922;
+        font-weight: bold;
+      }
+      section:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          #0b1722 0%,
+          transparent 32%,
+          transparent 68%,
+          #0b1722 100%
+        );
+        pointer-events: none;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      span {
+        font-size: 12px;
+        color: #bdd3dd;
+      }
+      #roads {
+        max-height: 8em;
+        overflow: auto;
+      }
+      #subject {
+        margin: 5px 0;
+        color: white;
+      }
+      #stats {
+        font-size: 14px;
+      }
+      #people p {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #284355;
+      }
+      #position {
+        float: right;
+        color: #fff;
+      }
+      @media (max-width: 760px) {
+        main {
+          display: block;
+        }
+        section {
+          height: 70dvh;
+        }
+        aside {
+          overflow: visible;
+          padding: 20px;
+        }
+        nav span {
+          display: none;
+        }
+        h1 {
+          font-size: 32px;
+        }
+        #detail {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="stage">
+        <header>
+          <small>RepoMuseum / Python cities</small>
+          <h1 id="title"></h1>
+          <div id="detail"></div>
+        </header>
+        <footer>
+          <span id="position"></span><small id="date"></small>
+          <a id="subject"></a>
+          <input id="time" type="range" min="0" aria-label="Commit snapshot" />
+          <nav>
+            <button id="play">▶ Replay</button
+            ><button id="reset">Reset view</button
+            ><span>Drag to orbit · Scroll to zoom · Select a tower</span>
+          </nav>
+        </footer>
+      </section>
+      <aside>
+        <label for="repo">Exhibit</label
+        ><select id="repo"></select>
+        <p id="stats"></p>
+        <label for="file">Explore a tower</label
+        ><select id="file"></select>
+        <p id="roads"></p>
+        <span
+          >Height shows log file size. Amber paths indicate inferred
+          imports.</span
+        >
+        <h2>First recorded commit</h2>
+        <a id="birth"></a>
+        <h2>Tag comparisons</h2>
+        <div id="tags"></div>
+        <h2>Possible fixes</h2>
+        <div id="fix"></div>
+        <span>Title matches only. Severity unknown.</span>
+        <h2>Contributors · commits</h2>
+        <div id="people"></div>
+        <h2>Shared Python paths</h2>
+        <div id="shared"></div>
+      </aside>
+    </main>
+    <script src="history.js"></script>
+    <script src="city.js"></script>
+  </body>
+</html>
