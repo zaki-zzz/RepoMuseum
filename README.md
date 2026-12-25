@@ -1,5 +1,7 @@
 # RepoMuseum
 
+[简体中文](README.zh-CN.md)
+
 [Explore the Python collection](https://zaki-zzz.github.io/RepoMuseum/) or open `index.html` locally in a WebGL 2 browser. The bundled viewer runs offline. Only following evidence links takes you to GitHub.
 
 ![TableGuard in RepoMuseum, with import arcs above fourteen file towers](preview.png)
