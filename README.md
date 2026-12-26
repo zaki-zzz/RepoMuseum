@@ -1,98 +1,82 @@
-# RepoMuseum · Replay a pull request in 3D
+# RepoMuseum
 
-[简体中文](README.zh-CN.md) · [Open the 3D museum](https://zaki-zzz.github.io/RepoMuseum/?en) · [Download the offline viewer](https://github.com/zaki-zzz/RepoMuseum/releases) · [Audit the counts](TRAILS.md)
+**Endpoint diffs hide intermediate history. Replay GitHub PRs commit-by-commit in 3D and trace vanished files to byte-identical survivors.**
 
-[**43 paths disappeared. Can you still find the files? →**](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)
+[简体中文](README.zh-CN.md) · [Open Live 3D Museum](https://zaki-zzz.github.io/RepoMuseum/?en) · [Cross-Window Reversion Explorer](https://zaki-zzz.github.io/RepoMuseum/windows.html?en) · [Download Offline Viewer](https://github.com/zaki-zzz/RepoMuseum/releases)
 
-[![A violet arc links the vanished req path to matching content in pub](pull-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)
+When you review a pull request on GitHub, the **Files changed** tab only compares the base commit against the final commit. Files created and deleted mid-PR, moved across directories, or edited and later reverted vanish from the net diff. RepoMuseum maps every file onto a fixed 3D city plot across first-parent commits so hidden churn and surviving content become immediately visible.
 
-Four commits in [Requests #6986](https://github.com/psf/requests/pull/6986) touched **108 paths**. Only **65** differed at the two ends. Of the 43 paths that appeared and vanished in between, **39** have a byte-for-byte match elsewhere in the last snapshot.
+[![Violet arc linking a vanished req/ path in Requests #6986 to its byte-identical survivor under pub/](pull-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)
 
-1. Click **Last seen** to visit the old file under `req/`.
-2. Click **Trace match** to see the empty plot connected to `pub/`. Open the violet path, then use **Same content** to jump back.
-3. Try [Ky #745](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky-pr-745&frame=4&scope=hidden&path=source%2Fcore%2FKy.ts). A file changed without changing size. Click **5 · Restored** to see its original contents return.
+## Why RepoMuseum
 
-Paste a public PR link such as `https://github.com/sindresorhus/ky/pull/745`. Each window starts with a baseline and replays up to eleven first-parent steps. **Earlier** and **Later** share a boundary frame. The total above the city counts each path once across visited windows. The sidebar and JSON cover just the current window. [Evidence, limits and Git commands](PULLS.md)
+- **Expose what `base..head` diffs miss**: In [Requests #6986](https://github.com/psf/requests/pull/6986), four commits touched **108 paths**, yet the endpoint diff shows only **65**. RepoMuseum surfaces all **43 vanished paths** and traces **39** of them via violet arcs to byte-for-byte identical blobs elsewhere in the final snapshot ([try live →](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)).
+- **Catch equal-size edits and cross-window reversions**: Spot files modified and restored to their original bytes without changing file size ([Ky #745 →](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky-pr-745&frame=4&scope=hidden&path=source%2Fcore%2FKy.ts)), or drag a sliding review window from 11 to 61 commits on [Requests #6998](https://github.com/psf/requests/pull/6998) to see why six separate review windows catch 58 hidden paths while the full history exposes **120** ([open window report →](https://zaki-zzz.github.io/RepoMuseum/windows.html?en), [PULLS.md](PULLS.md)).
+- **Zero-token browser mode & offline Git replay**: Paste any public GitHub repository or PR URL directly in the browser with no install or API token, or export self-contained JSON trails offline from a local Git clone.
 
-## Why do six reviews find 58 hidden paths when the full history finds 120?
+---
 
-[Drag the window size from 11 to 61 →](https://zaki-zzz.github.io/RepoMuseum/windows.html?en) Watch the first file. It appears at step 21 and disappears at step 30, across a boundary between reviews. Both changes look permanent in their individual windows.
+## 30-Second Quickstart
 
-This standalone report follows the 61 first-parent steps of [Requests #6998](https://github.com/psf/requests/pull/6998). It runs without API calls. [Generate a report from any local Git history](PULLS.md#long).
+### 1. Replay Any Public PR or Repository in Your Browser
 
-## Explore a repository
+1. Open **[zaki-zzz.github.io/RepoMuseum](https://zaki-zzz.github.io/RepoMuseum/?en)** (or extract the [offline release ZIP](https://github.com/zaki-zzz/RepoMuseum/releases) and open `index.html`).
+2. Paste a public PR URL (e.g. `https://github.com/sindresorhus/ky/pull/745`) or repository URL (e.g. `https://github.com/zaki-zzz/LanMend`) and click **Build city**.
+3. Use arrow keys (or timeline buttons) to step through frames, click **Last seen** and **Trace match** to follow vanished files across directories, or switch to **Flat map** for a 2D plan view.
 
-**In eight Ky commits, 34 paths changed. A diff of the first and last commits shows 25. Where did the other nine go?**
+### 2. Explore Pinned Offline Exhibits (Zero GitHub API Calls)
 
-[![Ky at frame 7, nine paths that disappear before the last frame](city-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=7&path=test%2Fformdata-boundary.ts)
+| Pinned Exhibit | Commits / Window | Touched | Net Diff | Hidden / Vanished | What to Inspect |
+|---|---:|---:|---:|---:|---|
+| **[Requests #6986](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)** | 4 PR commits | 108 | 65 | **43** (39 matched) | Click **Last seen → Trace match** to jump from `req/` to byte-identical `pub/` files |
+| **[Requests #6998 Window Lab](https://zaki-zzz.github.io/RepoMuseum/windows.html?en)** | 61 first-parent steps | 147 | 27 | **120** (58 per-window) | Drag window width `11 → 61` to expose files created in one review window and deleted in another |
+| **[Ky #745](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky-pr-745&frame=4&scope=hidden&path=source%2Fcore%2FKy.ts)** | 2 PR steps | 2 | 1 | **1** restored | Equal-length edit at frame 4 followed by exact restoration at **5 · Restored** |
+| **[Ky Commit Window](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=7&path=test%2Fformdata-boundary.ts)** | 8 snapshots | 34 | 25 | **9** | Temporary test paths that appear at frame 5 and leave hollow plots at frame 8 |
+| **[Flask Commit Window](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=flask&scope=hidden&frame=6)** | 8 snapshots | 33 | 31 | **2** | Two SVG asset paths touched mid-window ([audit methods](TRAILS.md)) |
+| **[Veritas Commit Window](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=Veritas-Context-Lab&scope=hidden&frame=8)** | 8 snapshots | 26 | 25 | **1** | Restored `README` across eight first-parent commits |
 
-[Start at frame 5](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=5&path=test%2Fformdata-boundary.ts). The file `test/formdata-boundary.ts` appears. Click **8 · Disappears**. The same plot is now hollow. Open the commit next to either event to check the original change. The path is absent at both ends.
+[![Ky at frame 7 showing nine paths that vanish before the final snapshot](city-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=7&path=test%2Fformdata-boundary.ts)
 
-## Try your repository
-
-Paste a public URL such as `https://github.com/zaki-zzz/LanMend` and choose **Build city**. The browser reads ordinary file metadata across languages. No installation or access token required. Building a city or paging through a live PR contacts the GitHub API. The five pinned exhibits, both languages and JSON import run offline. External evidence links open GitHub.
-
-- **Touched** counts distinct paths changed at any step. **Net diff** shows those that differ at the endpoints. **Missed** lists the remainder, including paths restored to their original content. **All paths** also includes unchanged files.
-- Drag to orbit, scroll to zoom, click a building or use **Flat map**. Step through commits with the arrow keys. A white outline tracks the selection, including when it disappears. The plot stays fixed. Building height scales with log byte size.
-- **Export JSON** saves a self-contained data file. **Open JSON** replays it locally. The URL of a pinned example records the active file and frame. Live and imported data stay out of the address bar. Review paths before sharing an export.
-
-| Eight consecutive first-parent snapshots | Touched | Net diff | Missed |
-|---|---:|---:|---:|
-| [Ky · temporary test paths](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=7) | 34 | 25 | 9 |
-| [Flask · two SVG paths](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=flask&scope=hidden&frame=6) | 33 | 31 | 2 |
-| [Veritas · restored README](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=Veritas-Context-Lab&scope=hidden&frame=8) | 26 | 25 | 1 |
-
-These are selected historical windows. A repository link starts from the default branch tip. Renames count as path removal and addition. A path disappearing does not establish that its code was lost. [Limits, pinned commits and independent Git checks](TRAILS.md)
+---
 
 <a id="offline"></a>
-## Run from local Git
+## Run Offline from a Local Git Clone
 
-With a trusted full clone, Python 3.10+ and recent Git, use `export_trail.py` from source or the offline ZIP. For example, if LanMend is cloned next to RepoMuseum, run this from RepoMuseum.
+With Python 3.10+ and Git, export up to eight committed first-parent snapshots from any trusted local clone without checking out files, touching working tree edits, or calling the GitHub API:
 
-~~~sh
+```sh
 python export_trail.py ../LanMend zaki-zzz/LanMend lanmend.json
-~~~
+# Optional: pin a specific 40-char commit tip
+python export_trail.py ../LanMend zaki-zzz/LanMend lanmend-window.json --tip <40-char-sha>
+```
 
-Open `index.html` and choose **Open JSON**. The script reads up to eight committed snapshots ending at local HEAD. To replay a specific window, append `--tip` followed by a full 40-character commit ID. It does not fetch, check out files or include working changes. Use a fresh output name. The owner and repository name label GitHub evidence links. Check that label and the exported paths before sharing.
+Open `index.html` and click **Open JSON** to replay `lanmend.json` offline. To generate a standalone cross-window reversion HTML report from local Git history, see [PULLS.md#long](PULLS.md#long).
 
-A live refresh in the same tab checks the commit list and reuses matching trees from the last successful online exhibit. Importing JSON clears this reuse. When GitHub reports an exhausted primary quota, the viewer shows the expected local reset time if available.
+---
 
-## Python import gallery
+## Python Import & Architecture Gallery (`gallery.html`)
 
-[Explore the Python collection](https://zaki-zzz.github.io/RepoMuseum/gallery.html?en) or open `gallery.html` locally in a WebGL 2 browser. This separate gallery retains import arcs, tags and contributor views.
+RepoMuseum also includes a dedicated WebGL 2 **Python Code City** ([open live gallery →](https://zaki-zzz.github.io/RepoMuseum/gallery.html?en)) displaying module import arcs, tag comparisons, and anonymized contributor overlap across up to 12 historical snapshots:
 
-![TableGuard in RepoMuseum, with import arcs above fourteen file towers](preview.png)
+![TableGuard in RepoMuseum with amber import arcs above fourteen file towers](preview.png)
 
-## Take a tour
-
-- In [TableGuard](https://github.com/zaki-zzz/TableGuard), choose `queue_window.py` to inspect the imports attached to one tower. Drag to orbit and scroll to zoom. **Reset view** restores the whole city.
-- In [DemandForecast](https://github.com/zaki-zzz/DemandForecast), compare the latest tags. A tag diff counts all changed files, while the timeline counts only Python files. Some commits leave the skyline unchanged.
-- For a longer history choose [ItsDangerous](https://github.com/pallets/itsdangerous) and press **Replay**. Pause or use the arrow keys on the timeline to step between twelve snapshots. Follow the change summary to the sampled commit. A change count compares adjacent snapshots, which may span many commits.
-
-Like [CodeCity](https://github.com/grahambrooks/codecity), RepoMuseum maps source files into buildings. Each path keeps a fixed plot during replay. Height scales with log file size in bytes. Amber arcs are inferred imports, with direction shown by arrows in the file details.
-
-## Build a local exhibit
-
-Use Python 3.10+ and Git with a small public GitHub repository. Run from the project root and refresh the gallery.html page after generation. Multiple URLs create a collection and replace `history.js`. Upstream histories may change.
+Build a custom Python collection locally from trusted public GitHub HTTPS URLs (performs an isolated bare clone and AST parse without executing repository code):
 
 ```sh
 python museum.py https://github.com/zaki-zzz/TableGuard https://github.com/zaki-zzz/DemandForecast https://github.com/pallets/itsdangerous
 ```
 
-The builder accepts only canonical HTTPS GitHub URLs, disables redirects and performs a temporary bare clone without checking out files or initializing submodules. It reads blobs with Git and parses Python syntax without importing repository code. A full branch history can consume considerable network, memory and disk. Each Git command has a 120-second timeout. Use a current Git installation and trusted small sources. This local tool has no public ingestion endpoint.
+---
 
-The export uses per-repository contributor numbers and omits author names, emails and commit text. It retains public paths, URLs, commit identifiers, dates and numeric tag comparisons. GitHub links can reveal contributor identities. Review filenames before sharing a new exhibit. Treat `history.js` as executable JavaScript and generate it locally from reviewed sources.
+## Accounting Rules & Scope Boundaries
 
-## Reading the evidence
+- **Exact path & blob SHA accounting**: `Touched` counts distinct file paths altered at any step in the window; `Net diff` counts paths differing between start and end; `Missed` (`Touched − Net diff`) captures vanished and reverted paths. Git renames count as one path removal and one addition, while violet match arcs trace identical Git blob OIDs across paths ([PULLS.md](PULLS.md), [TRAILS.md](TRAILS.md)).
+- **Long PR pagination**: Live PR windows replay a baseline plus up to 11 first-parent steps per page (`Earlier` / `Later` share one boundary frame); header totals deduplicate paths across visited contiguous windows.
+- **Privacy & safety**: Live exports use per-repository contributor numbers (omitting author names, emails, and commit messages), though linked GitHub commit URLs remain public. Review file paths before sharing exported JSON or `history.js`.
 
-- Up to twelve evenly spaced commits in reverse Git log order cover reachable default-branch history. The first record may postdate project creation. A rename appears as a removal and addition.
-- The viewer displays up to 300 paths. Static analysis checks the first 100 sorted files up to 250,000 bytes when a snapshot has at most 200 Python files. Matching imports by unique filename stem can miss dynamic and ambiguous imports or mistake external modules for local ones.
-- Contributor counts group commits by author name. Shared paths count overlapping Python filenames among the 25 most frequent authors over the latest 2,000 commits. Names may collide or vary. The overlap alone cannot establish collaboration.
-- Possible fixes come from title keywords. Review the linked commits before inferring a defect or severity. Up to five numeric tag comparisons follow creation order and can span branches.
+## Development & Verification
 
-## Development
-
-Use Node 22 and Python 3.10+. The browser check uses Edge on Windows. On other platforms run `npx playwright-core install chromium` after installing dependencies.
+Requires Node.js 22+ and Python 3.10+ (uses Edge on Windows or `npx playwright-core install chromium` on Linux/macOS):
 
 ```sh
 npm ci --ignore-scripts
@@ -103,8 +87,6 @@ node visitor.cjs --screenshot
 node check.cjs --screenshot
 ```
 
-Edit `city.mjs` and commit the rebuilt `city.js`. The last command regenerates `preview.png`. The browser test exercises each exhibit locally and checks timeline navigation, selection, reset, network requests and mobile width.
-
 ## License
 
-Original code is available under [MIT](LICENSE). Bundled Three.js carries its [own MIT notice](LICENSE-three). The sample data summarizes public Git history. The linked projects retain their respective licenses.
+[MIT](LICENSE). Bundled Three.js carries its [MIT notice](LICENSE-three); sample exhibits summarize public Git metadata under each upstream project's license.
