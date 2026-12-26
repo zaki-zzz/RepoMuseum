@@ -18,7 +18,7 @@ const { pathToFileURL } = require("node:url");
     p.on("request", (r) => {
       if (!r.url().startsWith("file:")) errors.push(r.url());
     });
-    await p.goto(pathToFileURL(path.join(__dirname, "index.html")).href);
+    await p.goto(pathToFileURL(path.join(__dirname, "gallery.html")).href);
     await p
       .locator("canvas")
       .waitFor({ timeout: 8000 })
@@ -64,6 +64,17 @@ const { pathToFileURL } = require("node:url");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    await p.click("#language");
+    await p.waitForSelector("html[lang=zh-CN] #repo option",{state:"attached"});
+    assert.match(await p.textContent("#detail"), /导入关系/);
+    await p.locator("#time").press("Home");
+    assert.match(await p.textContent("#subject"), /最早记录/);
+    await p.click("#home");
+    await p.waitForSelector("#chosen");
+    assert.equal(await p.getAttribute("html","lang"),"zh-CN");
+    await p.click("#gallery");
+    await p.waitForSelector("#repo option",{state:"attached"});
+    assert.match(await p.textContent("#detail"), /导入关系/);
     assert.deepEqual(errors, []);
   } finally {
     await b.close();

@@ -1,249 +1,83 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
-    />
-    <title>RepoMuseum — Python cities</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #0b1722;
-        color: #effafb;
-        font: 15px/1.55 system-ui;
-      }
-      main {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 338px;
-        height: 100dvh;
-      }
-      section {
-        position: relative;
-        min-height: 510px;
-        isolation: isolate;
-      }
-      aside {
-        background: #112530;
-        border-left: 1px solid #304853;
-        padding: 28px;
-        overflow: auto;
-        scrollbar-color: #3a5c70 #112530;
-      }
-      header,
-      footer {
-        position: absolute;
-        left: 5%;
-        right: 5%;
-        pointer-events: none;
-      }
-      header {
-        top: 5%;
-      }
-      footer {
-        bottom: 4%;
-      }
-      h1 {
-        font-size: clamp(24px, 4vw, 54px);
-        letter-spacing: -0.05em;
-        margin: 4px 0;
-        line-height: 1.18;
-        overflow-wrap: anywhere;
-      }
-      small,
-      h2,
-      label {
-        display: block;
-        font: bold 11px/1.5 monospace;
-        letter-spacing: 2px;
-        color: #78e5cf;
-        text-transform: uppercase;
-      }
-      h2,
-      label {
-        margin: 20px 0 7px;
-      }
-      label:first-child {
-        margin-top: 0;
-      }
-      a {
-        pointer-events: auto;
-        color: #ffcc88;
-        display: block;
-        overflow-wrap: anywhere;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      button,
-      select {
-        pointer-events: auto;
-        cursor: pointer;
-        border: 1px solid #416276;
-        background: #193646;
-        color: white;
-        padding: 10px 12px;
-        border-radius: 7px;
-      }
-      button:hover,
-      select:hover {
-        border-color: #78e5cf;
-      }
-      select {
-        width: 100%;
-      }
-      input {
-        display: block;
-        pointer-events: auto;
-        width: 100%;
-        accent-color: #65e9d5;
-        cursor: pointer;
-        margin: 10px 0 14px;
-      }
-      #detail {
-        color: #ffcc88;
-        font: 13px/1.6 monospace;
-        overflow-wrap: anywhere;
-      }
-      canvas {
-        display: block;
-        position: absolute;
-        inset: 0;
-        z-index: -2;
-      }
-      p {
-        margin: 6px 0;
-        color: #bdd3dd;
-        overflow-wrap: anywhere;
-      }
-      #fix a,
-      #tags a {
-        margin: 10px 0;
-        font-size: 13px;
-      }
-      #play {
-        background: #78e5cf;
-        color: #091922;
-        font-weight: bold;
-      }
-      section:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          0deg,
-          #0b1722 0%,
-          transparent 32%,
-          transparent 68%,
-          #0b1722 100%
-        );
-        pointer-events: none;
-        z-index: -1;
-      }
-      nav {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      span {
-        font-size: 12px;
-        color: #bdd3dd;
-      }
-      #roads {
-        max-height: 8em;
-        overflow: auto;
-      }
-      #subject {
-        margin: 5px 0;
-        color: white;
-      }
-      #stats {
-        font-size: 14px;
-      }
-      #people p {
-        display: flex;
-        justify-content: space-between;
-        padding-bottom: 4px;
-        border-bottom: 1px solid #284355;
-      }
-      #position {
-        float: right;
-        color: #fff;
-      }
-      @media (max-width: 760px) {
-        main {
-          display: block;
-        }
-        section {
-          height: 70dvh;
-        }
-        aside {
-          overflow: visible;
-          padding: 20px;
-        }
-        nav span {
-          display: none;
-        }
-        h1 {
-          font-size: 32px;
-        }
-        #detail {
-          font-size: 12px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <section id="stage">
-        <header>
-          <small>RepoMuseum / Python cities</small>
-          <h1 id="title"></h1>
-          <div id="detail"></div>
-        </header>
-        <footer>
-          <span id="position"></span><small id="date"></small>
-          <a id="subject"></a>
-          <input id="time" type="range" min="0" aria-label="Commit snapshot" />
-          <nav>
-            <button id="play">▶ Replay</button
-            ><button id="reset">Reset view</button
-            ><span>Drag to orbit · Scroll to zoom · Select a tower</span>
-          </nav>
-        </footer>
-      </section>
-      <aside>
-        <label for="repo">Exhibit</label
-        ><select id="repo"></select>
-        <p id="stats"></p>
-        <label for="file">Explore a tower</label
-        ><select id="file"></select>
-        <p id="roads"></p>
-        <span
-          >Height shows log file size. Amber paths indicate inferred
-          imports.</span
-        >
-        <h2>First recorded commit</h2>
-        <a id="birth"></a>
-        <h2>Tag comparisons</h2>
-        <div id="tags"></div>
-        <h2>Possible fixes</h2>
-        <div id="fix"></div>
-        <span>Title matches only. Severity unknown.</span>
-        <h2>Contributors · commits</h2>
-        <div id="people"></div>
-        <h2>Shared Python paths</h2>
-        <div id="shared"></div>
-      </aside>
-    </main>
-    <script src="history.js"></script>
-    <script src="city.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RepoMuseum · Between commits</title>
+<meta name="description" content="Paste a public GitHub URL and step inside its history. Find files that appeared and vanished between two versions. 在 3D 城市里看首尾对比遗漏了什么。">
+<meta property="og:title" content="RepoMuseum · What did the diff miss?">
+<meta property="og:image" content="https://zaki-zzz.github.io/RepoMuseum/city-preview.png">
+<link rel="stylesheet" href="museum.css">
+<script defer src="trails.js"></script>
+<script defer src="city.js"></script>
+</head>
+<body id="trace">
+<header>
+ <strong><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><path fill="#78ebd6" d="M2 12l10-6v24L2 35zM15 8l10-6v24l-10 6z"/><path fill="#ffb772" d="M28 12l10-6v24l-10 6z"/></svg>RepoMuseum</strong>
+ <form id="start">
+  <input aria-label="Public GitHub URL" id="url" type="text" autocomplete="off" placeholder="https://github.com/owner/repo" inputmode="url" maxlength="220" required>
+  <button class="primary" id="fetch" data-zh="生成城市 →">Build city →</button>
+  <button id="cancel" type="button" hidden data-zh="取消">Cancel</button>
+ </form>
+ <nav><button id="lang">简体中文</button><a href="https://github.com/zaki-zzz/RepoMuseum" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+</header>
+<div class="sub">
+ <span id="feedback" role="status" aria-live="polite" data-zh="提交后浏览器直接请求 GitHub，最多 9 次。只填公开仓库。">Public repos only. Build sends up to 9 requests directly to GitHub.</span>
+ <div><button id="export" data-zh="导出展品 ↓">Export JSON ↓</button><button id="open" data-zh="打开展品 ↑">Open JSON ↑</button><input id="import" type="file" accept=".json" hidden></div>
+</div>
+<main>
+<section id="world">
+ <div class="top">
+  <div class="name"><small id="crumb"></small><h1 id="title"></h1></div>
+  <div class="tools"><button id="reset" data-zh="重置视角">Reset view</button><button id="flat" aria-pressed="false" data-zh="平面图">Flat map</button></div>
+ </div>
+ <div id="canvas"><div id="map" hidden></div><div id="marker" hidden></div></div>
+ <div id="legend">
+  <span class="teal" data-zh="首尾有差异">Different at ends</span>
+  <span class="gold" data-zh="首尾看不见的变化">Hidden changes</span>
+  <span class="faint" data-zh="未变">Unchanged</span>
+ </div>
+ <div id="timeline">
+  <div class="top">
+   <button id="play"></button>
+   <a id="commit" target="_blank" rel="noreferrer"></a>
+   <b id="position"></b>
+  </div>
+  <div id="rail" role="group" aria-label="Commits"></div>
+  <div class="top fine"><span id="range"></span><span id="plots"></span></div>
+ </div>
+</section>
+<aside>
+ <label for="example" data-zh="展品">Exhibit</label>
+ <select id="example"></select>
+ <h2 data-zh="首尾对比漏掉了什么？">What did the diff miss?</h2>
+ <div id="counts">
+  <button id="all"><strong></strong><span data-zh="逐次变化">Touched</span></button>
+  <button id="net"><strong></strong><span data-zh="首尾差异">Net diff</span></button>
+  <button id="hidden"><strong></strong><span data-zh="被遗漏">Missed</span></button>
+ </div>
+ <p id="summary"></p>
+ <div class="top pathBar"><label for="path" data-zh="文件路径">File path</label><button id="city" data-zh="浏览全部路径">All paths</button></div>
+ <input id="search" type="search" autocomplete="off">
+ <select id="path"></select>
+ <div id="evidence">
+  <h3 id="chosen" dir="auto"></h3>
+  <p id="reason"></p>
+  <div id="bars"></div>
+  <div id="state"></div>
+  <div id="events"></div>
+ </div>
+ <p id="coverage"></p>
+ <details><summary data-zh="读图与限制">How to read the city</summary>
+  <p data-zh="拖动旋转，滚轮缩放。高度按字节数取对数。空心表示此时路径不存在。选路径或帧后，用箭头打开 GitHub 提交。">Drag to orbit, scroll to zoom. Height scales with log bytes. A hollow plot marks an absent path. Select a frame and use its arrow for the GitHub commit.</p>
+  <p data-zh="按第一父提交顺序比较普通文件路径和 Git 内容编号。合并只看第一父提交。改名按一删一增，权限变化不计。路径消失不等于代码被删除。">We compare regular paths and blob IDs on the first-parent chain. Renames count as removal and addition. Permissions are ignored. Code can survive under another path.</p>
+  <p data-zh="导入的 JSON 只检查结构和父链。展品内容可被编辑，请按链接核对。">Imported JSON is checked for structure and continuity. Values can be edited. Verify them at the linked commits.</p>
+ </details>
+ <a id="gallery" href="gallery.html" data-zh="进入 Python 导入关系展馆 →">Explore Python import maps →</a>
+</aside>
+</main>
+<noscript>Enable JavaScript to see the exhibits. 请启用 JavaScript。</noscript>
+</body>
 </html>

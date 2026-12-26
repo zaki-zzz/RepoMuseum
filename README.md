@@ -1,8 +1,32 @@
-# RepoMuseum
+# RepoMuseum · What did the diff miss?
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Open the 3D museum](https://zaki-zzz.github.io/RepoMuseum/?en) · [Download the offline viewer](https://github.com/zaki-zzz/RepoMuseum/releases) · [Audit the counts](TRAILS.md)
 
-[Explore the Python collection](https://zaki-zzz.github.io/RepoMuseum/) or open `index.html` locally in a WebGL 2 browser. The bundled viewer runs offline. Only following evidence links takes you to GitHub.
+**In eight Ky commits, 34 paths changed. A diff of the first and last commits shows 25. Where did the other nine go?**
+
+[![Ky at frame 7, nine paths that disappear before the last frame](city-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=7&path=test%2Fformdata-boundary.ts)
+
+[Start at frame 5](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=5&path=test%2Fformdata-boundary.ts). The file `test/formdata-boundary.ts` appears. Click **8 · Disappears**. The same plot is now hollow. Open the commit next to either event to check the original change. The path is absent at both ends.
+
+## Try your repository
+
+Paste a public URL such as `https://github.com/zaki-zzz/LanMend` and choose **Build city**. The browser reads ordinary file metadata across languages. No installation or access token required. Only building a new city contacts the GitHub API. The three pinned exhibits, both languages and JSON import run offline. External evidence links open GitHub.
+
+- **Touched** counts distinct paths changed at any step. **Net diff** shows those that differ at the endpoints. **Missed** lists the remainder, including paths restored to their original content. **All paths** also includes unchanged files.
+- Drag to orbit, scroll to zoom, click a building or use **Flat map**. Step through commits with the arrow keys. A white outline tracks the selection, including when it disappears. The plot stays fixed. Building height scales with log byte size.
+- **Export JSON** saves a self-contained data file. **Open JSON** replays it locally. The URL of a pinned example records the active file and frame. Live and imported data stay out of the address bar. Review paths before sharing an export.
+
+| Eight consecutive first-parent snapshots | Touched | Net diff | Missed |
+|---|---:|---:|---:|
+| [Ky · temporary test paths](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky&scope=hidden&frame=7) | 34 | 25 | 9 |
+| [Flask · two SVG paths](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=flask&scope=hidden&frame=6) | 33 | 31 | 2 |
+| [Veritas · restored README](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=Veritas-Context-Lab&scope=hidden&frame=8) | 26 | 25 | 1 |
+
+These are selected historical windows. A live build starts from today's default branch. Renames count as path removal and addition. A path disappearing does not establish that its code was lost. [Limits, pinned commits and independent Git checks](TRAILS.md)
+
+## Python import gallery
+
+[Explore the Python collection](https://zaki-zzz.github.io/RepoMuseum/gallery.html?en) or open `gallery.html` locally in a WebGL 2 browser. This separate gallery retains import arcs, tags and contributor views.
 
 ![TableGuard in RepoMuseum, with import arcs above fourteen file towers](preview.png)
 
@@ -16,7 +40,7 @@ Like [CodeCity](https://github.com/grahambrooks/codecity), RepoMuseum maps sourc
 
 ## Build a local exhibit
 
-Use Python 3.10+ and Git with a small public GitHub repository. Run from the project root and refresh the browser after generation. Multiple URLs create a collection and replace `history.js`. Upstream histories may change.
+Use Python 3.10+ and Git with a small public GitHub repository. Run from the project root and refresh the gallery.html page after generation. Multiple URLs create a collection and replace `history.js`. Upstream histories may change.
 
 ```sh
 python museum.py https://github.com/zaki-zzz/TableGuard https://github.com/zaki-zzz/DemandForecast https://github.com/pallets/itsdangerous
@@ -42,6 +66,7 @@ npm ci --ignore-scripts
 npm run build
 python -m unittest -v
 npm test
+node visitor.cjs --screenshot
 node check.cjs --screenshot
 ```
 

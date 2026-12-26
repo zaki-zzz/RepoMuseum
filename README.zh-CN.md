@@ -1,8 +1,32 @@
-# RepoMuseum · 漫游代码的历史
+# RepoMuseum · 首尾对比漏掉了什么？
 
-[English](README.md) · [进入展馆](https://zaki-zzz.github.io/RepoMuseum/)
+[English](README.md) · [打开 3D 展馆](https://zaki-zzz.github.io/RepoMuseum/?zh) · [下载离线版](https://github.com/zaki-zzz/RepoMuseum/releases) · [复算数据](TRAILS.md)
 
-把 Python 仓库的历史变成一座可以拖动、缩放、回放的城市。用支持 WebGL 2 的浏览器打开 `index.html` 即可离线参观，点击证据链接时才会访问 GitHub。
+**Ky 的连续 8 次提交里，有 34 条文件路径发生过变化。只看首尾两个版本，能看到 25 条。另外 9 条去了哪里？**
+
+[![Ky 第 7 帧。9 条路径即将在最后一帧消失。](city-preview.zh.png)](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=ky&scope=hidden&frame=7&path=test%2Fformdata-boundary.ts)
+
+[从第 5 帧进入](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=ky&scope=hidden&frame=5&path=test%2Fformdata-boundary.ts)，可以看到 `test/formdata-boundary.ts` 刚刚出现。点「8 · 消失」，同一地块会留下空心轮廓。点事件旁的提交编号，回到 GitHub 核对。这条路径在首尾两帧都不存在。
+
+## 试试自己的仓库
+
+粘贴公开仓库地址，例如 `https://github.com/zaki-zzz/LanMend`，点「生成城市」。浏览器直接读取 GitHub 的普通文件元数据，支持多种语言，无需安装或填写令牌。只有生成新城市才请求 GitHub 接口。三个固定展品、语言切换和导入 JSON 均可离线使用。证据链接会打开 GitHub。
+
+- **逐次变化**统计窗口里曾经变化的路径，每条只计一次。**首尾差异**只看起点和终点。**被遗漏**列出前两者的差集，包括改动后又恢复原样的文件。点「浏览全部路径」也能看未变的文件。
+- 拖动旋转，滚轮缩放，点选建筑或切到平面图。左右方向键切换提交。白色轮廓跟随当前选择，文件消失仍保留原地块。建筑高度按字节数取对数。
+- 「导出展品」保存 JSON，「打开展品」可在本机回放。固定展品的地址会记录路径和帧号。实时读取或导入的内容不会写到地址栏。分享 JSON 前请检查文件路径。
+
+| 连续 8 个第一父链提交 | 逐次变化 | 首尾差异 | 被遗漏 |
+|---|---:|---:|---:|
+| [Ky · 短暂出现的测试路径](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=ky&scope=hidden&frame=7) | 34 | 25 | 9 |
+| [Flask · 两条 SVG 路径](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=flask&scope=hidden&frame=6) | 33 | 31 | 2 |
+| [Veritas · 恢复原样的 README](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=Veritas-Context-Lab&scope=hidden&frame=8) | 26 | 25 | 1 |
+
+表中是选定的历史窗口。输入网址会从默认分支最新提交开始取样。改名按一删一增处理，路径消失不能直接推断代码被丢弃。[适用范围、固定提交与复算方法](TRAILS.md)
+
+## Python 导入关系展馆
+
+[进入展馆](https://zaki-zzz.github.io/RepoMuseum/gallery.html?zh) 或在支持 WebGL 2 的浏览器中打开 `gallery.html`。此展馆保留 Python 导入关系、版本标签和贡献者视图。
 
 ![TableGuard 的文件和导入关系](preview.png)
 
@@ -16,7 +40,7 @@
 
 ## 自建展品
 
-准备 Python 3.10+ 和新版 Git，在源码根目录运行以下命令，再刷新页面。多个地址将生成一个合集，**覆盖本地 history.js**。
+准备 Python 3.10+ 和新版 Git，在源码根目录运行以下命令，再刷新 gallery.html 页面。多个地址将生成一个合集，**覆盖本地 history.js**。
 
 ~~~sh
 python museum.py https://github.com/zaki-zzz/TableGuard https://github.com/zaki-zzz/DemandForecast https://github.com/pallets/itsdangerous
@@ -41,6 +65,7 @@ npm ci --ignore-scripts
 npm run build
 python -m unittest -v
 npm test
+node visitor.cjs --screenshot
 node check.cjs --screenshot
 ~~~
 

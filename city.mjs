@@ -1,5 +1,30 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import {run} from "./trace.mjs";
+
+if(document.getElementById("trace")) run();
+else gallery();
+
+function gallery(){
+const zh=new URLSearchParams(location.search).has("zh");
+const t=(en,cn)=>zh?cn:en;
+document.documentElement.lang=t("en","zh-CN");
+document.title=t("RepoMuseum · Python cities","RepoMuseum · Python 导入关系");
+if(zh){
+  document.getElementById("home").href="index.html?zh";
+  document.getElementById("language").href="gallery.html?en";
+  for(const el of document.querySelectorAll("[data-zh]"))el.textContent=el.dataset.zh;
+  document.getElementById("time").setAttribute("aria-label","提交快照");
+}
+function countLabel(value){
+  if(!zh)return value;
+  return value.replace("First recorded snapshot","最早记录的快照")
+    .replace("First recorded commit","最早记录的提交")
+    .replace("First recorded state","最早记录的状态")
+    .replace("added","新增").replace("updated","更新").replace("removed","移除")
+    .replace(/ files? changed/," 个文件变动").replace(/ insertions?/, " 行新增")
+    .replace(/ deletions?/, " 行删除");
+}
 const $ = (id) => document.getElementById(id),
   stage = $("stage"),
   scene = new T.Scene(),
@@ -27,7 +52,7 @@ scene.add(roads);
 function pause() {
   clearInterval(timer);
   timer = null;
-  $("play").textContent = "▶ Replay";
+  $("play").textContent = t("▶ Replay","▶ 回放");
 }
 function reset() {
   scheduleDraw();
@@ -50,12 +75,12 @@ function load() {
     throw Error("Invalid exhibit");
   $("title").textContent = repo.url.split("/").pop();
   $("stats").textContent =
-    repo.commits + " commits  /  " + repo.frames.length + " snapshots";
+    repo.commits + t(" commits  /  "," 次提交  /  ") + repo.frames.length + t(" snapshots"," 个快照");
   link($("birth"), repo.first);
   $("people").replaceChildren(
     ...repo.authors.map(([s, n]) => {
       const p = document.createElement("p");
-      p.textContent = s;
+      p.textContent = zh ? s.replace("Contributor","贡献者") : s;
       const count = document.createElement("b");
       count.textContent = n;
       p.append(count);
@@ -65,11 +90,11 @@ function load() {
   $("shared").replaceChildren(
     ...repo.shared.map(([[a, b], count]) => {
       const p = document.createElement("p");
-      p.textContent = a + " + " + b + " · " + count;
+      p.textContent = (a + " + " + b + " · " + count).replaceAll("Contributor",t("Contributor","贡献者"));
       return p;
     }),
   );
-  if (!repo.shared.length) $("shared").textContent = "No shared paths found";
+  if (!repo.shared.length) $("shared").textContent = t("No shared paths found","未发现共同路径");
   $("tags").replaceChildren(
     ...repo.releases.map(([old, current, stat]) => {
       const a = document.createElement("a");
@@ -79,12 +104,12 @@ function load() {
         encodeURIComponent(old) +
         "..." +
         encodeURIComponent(current);
-      a.textContent = old + " → " + current + " · " + stat;
+      a.textContent = old + " → " + current + " · " + countLabel(stat);
       return a;
     }),
   );
   if (!repo.releases.length)
-    $("tags").textContent = repo.tags.join(" · ") || "No tags";
+    $("tags").textContent = repo.tags.join(" · ") || t("No tags","暂无标签");
   $("fix").replaceChildren(
     ...repo.fixes
       .slice()
@@ -95,7 +120,7 @@ function load() {
         return a;
       }),
   );
-  if (!repo.fixes.length) $("fix").textContent = "No matching commits";
+  if (!repo.fixes.length) $("fix").textContent = t("No matching commits","未找到匹配提交");
   buildings.forEach((b) => {
     for (const c of b.children) {
       c.geometry.dispose();
@@ -150,9 +175,9 @@ function show() {
   $("position").textContent =
     1 + Number($("time").value) + " / " + repo.frames.length;
   $("subject").href = repo.url + "/commit/" + f.sha;
-  $("subject").textContent = f.title.slice(0, 95);
+  $("subject").textContent = countLabel(f.title.slice(0, 95));
   const selection = $("file").value;
-  $("file").replaceChildren(new Option("All Python files", ""));
+  $("file").replaceChildren(new Option(t("All Python files","全部 Python 文件"), ""));
   for (const path of Object.keys(f.files).sort())
     if (buildings.has(path)) $("file").add(new Option(path, path));
   if (Object.hasOwn(f.files, selection)) $("file").value = selection;
@@ -196,12 +221,12 @@ function focusFile() {
     );
   const shown = [...buildings.values()].filter((b) => b.visible).length;
   $("detail").textContent = path
-    ? path + " · " + buildings.get(path).userData.bytes + " bytes"
-    : shown + " Python files · " + roads.children.length + " inferred imports";
+    ? path + " · " + buildings.get(path).userData.bytes + t(" bytes"," 字节")
+    : shown + t(" Python files · "," 个 Python 文件 · ") + roads.children.length + t(" inferred imports"," 条推断的导入关系");
   $("roads").textContent = path
     ? links.map((c) => c.userData.paths.join(" → ")).join(" • ") ||
-      "No resolved imports"
-    : "Select a file to isolate its connections.";
+      t("No resolved imports","没有解析到导入关系")
+    : t("Select a file to isolate its connections.","选择文件，单独查看它的连接。");
   for (const c of roads.children) c.visible = links.includes(c);
   const neighbors = new Set(links.flatMap((c) => c.userData.paths));
   buildings.forEach((b, p) => {
@@ -251,7 +276,7 @@ $("play").onclick = () => {
   }
   if ($("time").value === $("time").max) $("time").value = 0;
   show();
-  $("play").textContent = "Ⅱ Pause";
+  $("play").textContent = t("Ⅱ Pause","Ⅱ 暂停");
   timer = setInterval(() => {
     $("time").stepUp();
     show();
@@ -289,3 +314,4 @@ function scheduleDraw() {
 }
 controls.addEventListener("change", scheduleDraw);
 load();
+}

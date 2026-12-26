@@ -5,7 +5,7 @@
   },
   "scripts": {
     "build": "esbuild city.mjs --bundle --minify --outfile=city.js",
-    "test": "node check.cjs"
+    "test": "node --test paths.test.mjs github.test.mjs && node visitor.cjs && node check.cjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"
