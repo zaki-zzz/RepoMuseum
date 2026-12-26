@@ -69,3 +69,52 @@ node replay.cjs --live
 ~~~
 
 [Manual workflow / 手动运行完整核对](https://github.com/zaki-zzz/RepoMuseum/actions/workflows/check.yml)
+
+<a id="long"></a>
+## Six reviews, one history · 同一段历史，拆成六次审查
+
+[Interactive report](https://zaki-zzz.github.io/RepoMuseum/windows.html?en) · [中文实验](https://zaki-zzz.github.io/RepoMuseum/windows.html?zh) · [Standalone HTML / 单文件](windows.html)
+
+[Requests #6998](https://github.com/psf/requests/pull/6998) listed 79 commits. Its head's first-parent path contains **61 changes**, including 12 merge steps. The displayed interval runs from [91a3eab](https://github.com/psf/requests/commit/91a3eabd3dcc4d7f36dd8249e4777a90ef9b4305) to [29b98b1](https://github.com/psf/requests/commit/29b98b193c762736bd5157eea685078c5906a76a). This PR closed without merging. A merge inside the trace can include many incoming paths.
+
+We compared 8,835 regular-file observations in 62 Git trees with GitHub tree metadata. Windows were anchored at the latest commit, so the oldest one has six steps. Each row below is an independent comparison. Only the bottom row spans the whole interval.
+
+该 PR 有 79 次提交，沿头部第一父链走过 61 步，包含 12 步合并。该 PR 最终关闭，未合并到主线。我们对比了 62 帧中的 8,835 条普通文件记录。每窗从最新提交向前切分，最早一窗只有 6 步。表中各行独立统计，最后一行覆盖全程。
+
+| Steps / 步号 | Touched / 逐次去重 | Net / 首尾不同 | Hidden / 中途复原 |
+|---|---:|---:|---:|
+| 1–6 | 65 | 64 | 1 |
+| 7–17 | 54 | 54 | 0 |
+| 18–28 | 91 | 34 | 57 |
+| 29–39 | 5 | 5 | 0 |
+| 40–50 | 3 | 3 | 0 |
+| 51–61 | 6 | 6 | 0 |
+| **1–61** | **147** | **27** | **120** |
+
+Adding the six local counts gives 58. Another 62 paths changed back across boundaries. In this example the 58 are unique and also hidden across the full range. Other histories can include repeated counts or purely local returns. The report separates those cases. State numbers identify successive contents within a single path. Zero means absent. Changes to permissions alone are ignored.
+
+六窗内分别复原的路径数相加是 58，本例中恰好没有重复，也没有只在局部复原的路径。另有 62 条跨窗才看得出恢复原状。其他历史里可能出现重复或仅局部复原，页面分别统计。路径内相同的数字代表相同的 Git 内容，0 代表不存在。只改文件权限不计。
+
+### Make a report · 生成自己的报告
+
+From this repository's main branch, pass a trusted local Git directory, its public GitHub slug for the evidence links, a step count (2–250), and a **new** HTML destination. The history must contain the requested steps plus a baseline. The generator reads Git objects locally, without a checkout. A report contains paths, commit IDs and path-local content states. Check them before sharing. Limit of 12,000 changed paths. Use the source on main for this generator, which was added after the 0.3.0 ZIP.
+
+在主分支源码目录运行下面的命令。参数依次为可信的本地仓库、证据链接使用的 GitHub 仓库名、步数（2 至 250）和新的 HTML 文件名。需要足够的历史和一个比较起点。程序仅从本地 Git 读取元数据，无需切换工作区。报告包含路径、提交编号和每条路径的内容状态，分享前请核对。最多 12,000 条变动路径。生成器在 0.3.0 离线包之后加入主分支。
+
+~~~sh
+python -B review.py ../LanMend zaki-zzz/LanMend 10 lanmend-history.html
+~~~
+
+Rebuild the public report · 复现公开案例
+
+~~~sh
+git init --bare review-audit
+git -C review-audit fetch --depth=68 --no-tags --filter=blob:none https://github.com/psf/requests.git refs/pull/6998/head
+python -B review.py review-audit psf/requests 61 replay.html --tip 29b98b193c762736bd5157eea685078c5906a76a
+git diff --no-index --exit-code windows.html replay.html
+node review.cjs
+~~~
+
+The last test needs the same Playwright setup as above. It checks every integer width from 1 to 61, both languages, search and narrow screens. The report can be opened directly without these tools.
+
+最后的浏览器测试依赖上文的 Playwright 环境，覆盖 1 至 61 的全部整数窗口宽度、双语切换、路径查找和窄屏。直接打开报告无需安装这些工具。

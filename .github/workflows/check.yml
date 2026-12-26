@@ -30,6 +30,9 @@ jobs:
           git -C "$RUNNER_TEMP/requests" fetch --depth=6 --no-tags --filter=blob:none https://github.com/psf/requests.git refs/pull/6986/head
           git -C "$RUNNER_TEMP/ky" fetch --depth=6 --no-tags --filter=blob:none https://github.com/sindresorhus/ky.git refs/pull/745/head
           python -B audit_pulls.py "$RUNNER_TEMP/requests" "$RUNNER_TEMP/ky"
+          git -C "$RUNNER_TEMP/requests" fetch --depth=68 --no-tags --filter=blob:none https://github.com/psf/requests.git refs/pull/6998/head
+          python -B review.py "$RUNNER_TEMP/requests" psf/requests 61 "$RUNNER_TEMP/report.html" --tip 29b98b193c762736bd5157eea685078c5906a76a
+          cmp windows.html "$RUNNER_TEMP/report.html"
       - name: Import both real PRs in Chromium and compare to pinned data
         if: github.event_name == 'workflow_dispatch'
         run: node replay.cjs --live

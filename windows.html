@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-LqBijnS6ABcbL8QxJ62+ZpsMX4H53Dod8BU3qYugcMc=';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>RepoMuseum · Review windows</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f1f7fa;--muted:#a0b6c5;--mint:#7aecd5;--amber:#ffc080;--lilac:#d7baff;--line:#294051}
+body{margin:0;background:#0b141f;color:var(--ink);font:15px/1.5 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+body>header,main,footer{width:min(1120px,93%);margin:auto}
+header,.row,nav,.stat,.brand,.legend,.filters{display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-size:21px;letter-spacing:-.8px}
+.brand svg{width:30px;height:30px}
+a{color:var(--mint);font-weight:630;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button,input[type=search]{border:1px solid #395266;background:#15293a;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:600}
+button,input[type=range]{cursor:pointer}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:#092820;background:var(--mint);border-color:transparent}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.7vw,50px);line-height:1.14;letter-spacing:-.045em;text-wrap:balance;margin:12px 0}
+h2{font-size:22px;letter-spacing:-.04em}
+h3{font-size:17px}
+p,footer,summary{color:var(--muted)}
+.tag,output,#events a,.path{font-family:ui-monospace,Consolas,monospace}
+.tag{color:var(--mint);font-weight:600;font-size:13px;overflow-wrap:anywhere}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:5%;align-items:center;margin:33px 0 25px}
+.panel{border:1px solid var(--line);background:#112231;border-radius:16px;padding:20px}
+output{color:var(--mint);font-weight:750}
+input[type=range]{width:100%;margin:18px 0 11px;accent-color:var(--mint)}
+#presets{justify-content:flex-start;gap:6px}
+#presets button{padding:5px 12px}
+#lead{text-wrap:pretty}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.stat{justify-content:flex-start;gap:16px;flex-wrap:nowrap}
+.stat b{font:700 clamp(36px,5vw,62px)/1.2 ui-monospace,Consolas,monospace;letter-spacing:-.06em}
+.stat p{font-size:13px;margin-top:5px}
+.amber{color:var(--amber)}.mint{color:var(--mint)}
+#evidence{border-left:3px solid var(--lilac);padding:4px 13px;color:var(--ink);margin:17px 0 32px}
+.filters{justify-content:flex-start;gap:7px;margin:16px 0}
+#search{max-width:100%;margin-left:auto;background:#0d1925}
+#selected{min-height:132px;margin-bottom:8px;border-color:#574969}
+#selected .path{font-size:16px;color:var(--lilac);font-weight:bold;overflow-wrap:anywhere}
+#selected p{font-size:14px;color:#d3e0e7}
+#events{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px;max-height:120px;overflow:auto}
+#events a{white-space:nowrap}
+.legend{justify-content:flex-start;gap:5px 17px;color:var(--muted);font-size:13px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--swatch)}
+#list{margin:10px 0;border-block:1px solid var(--line)}
+.item{display:grid;grid-template-columns:32% minmax(0,1fr);gap:14px;text-align:left;width:100%;background:none;border:0;border-bottom:1px solid #1b2e3e;padding:9px 11px;font:13px ui-monospace,Consolas,monospace;align-items:center;border-radius:0}
+.item[aria-pressed=true],.item:hover{background:#1e3446;color:white}
+.item .path{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.track{display:flex;gap:3px;min-width:0;height:17px}
+.track i{background:#213549;min-width:0;border-radius:2px}
+.track .steady{background:#50687b}.track .net{background:#ffb775}.track .loop{background:#74e3c7}
+#detail{height:22px;margin:13px 0}
+#paging{margin-bottom:25px}
+details{padding:14px 0}
+summary{cursor:pointer}
+footer{font-size:13px;padding-bottom:35px}
+footer p{margin-top:8px}
+@media(max-width:770px){
+.hero{grid-template-columns:100%;gap:18px;margin-top:21px}#compare{gap:9px}
+.stat{display:block}.panel{padding:15px}#search{width:100%}.item{grid-template-columns:100%;gap:8px}
+.stat b{display:block;margin-bottom:7px}.stat h3{font-size:14px}.stat p{font-size:12px}
+.brand{font-size:17px}header{padding:12px 0}nav{gap:7px}nav a{font-size:13px}
+.track{gap:1px;height:14px}.filters button{font-size:12px;padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://zaki-zzz.github.io/RepoMuseum/" rel="noreferrer" target="_blank">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#78ebd6" d="M2 12l10-6v24L2 35zM15 8l10-6v24L15 32z"/><path fill="#ffb772" d="M28 12l10-6v24L28 36z"/></svg>RepoMuseum</a>
+<nav><a id="head" target="_blank" rel="noreferrer"></a><button id="lang"></button></nav>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="tag" id="scope"></div>
+  <h1 data-cn="把历史切开看，会遗漏什么？">What gets lost between reviews?</h1>
+  <p id="lead"></p>
+ </div>
+ <div class="panel">
+  <div class="row"><label for="size" data-cn="每窗步数">Steps per review</label><output for="size" id="sizeText"></output></div>
+  <input type="range" id="size" min="1">
+  <nav id="presets"></nav>
+ </div>
+</section>
+<section id="compare" aria-live="polite">
+ <div class="stat panel"><b class="amber" id="sum"></b><div><h3 data-cn="逐窗相加">Sum across windows</h3><p data-cn="只算每窗内恢复原状的路径，允许重复。">Count hidden paths inside each window, including repeats.</p></div></div>
+ <div class="stat panel"><b class="mint" id="full"></b><div><h3 data-cn="整段去重">Hidden in the full range</h3><p data-cn="曾经变化，最终恢复原状。每条只计一次。">Changed at least once and ended as it began. Count each path once.</p></div></div>
+</section>
+<p id="evidence"></p>
+<div class="row">
+ <h2 data-cn="逐条核对">Follow a path</h2>
+ <div class="legend"><span style="--swatch:#ffb775" data-cn="首尾不同">Net change</span><span style="--swatch:#74e3c7" data-cn="中途变化后复原">Changed back</span><span style="--swatch:#50687b" data-cn="未变">Unchanged</span></div>
+</div>
+<div class="filters">
+ <button id="across"></button><button id="inside"></button><button id="partial"></button><button id="all"></button>
+ <input type="search" id="search" autocomplete="off">
+</div>
+<article class="panel" id="selected">
+ <div class="path" id="name" dir="auto"></div>
+ <div class="track" id="detail"></div>
+ <p id="why"></p>
+ <div id="events"></div>
+</article>
+<div id="list"></div>
+<div id="paging" class="row"><button id="prev" data-cn="← 上一页">← Previous</button><span id="page"></span><button id="next" data-cn="下一页 →">Next →</button></div>
+</main>
+<footer>
+<details open>
+ <summary data-cn="复算规则">Counting rules</summary>
+ <p data-cn="从最新提交向前划分窗口，按时间顺序从左到右显示。相邻窗口共享一个边界帧。横带宽度正比于步数。首尾状态相同但中间变化过，记为隐藏路径。多个窗口都隐藏时会重复计数。">Windows are anchored at the head and displayed oldest first, with one shared boundary snapshot. Bar width tracks the number of steps. A hidden path changes but ends as it began. Summing can count the same path more than once.</p>
+ <p data-cn="只看第一父链的普通文件，按精确路径和 Git 对象编号比较。0 表示不存在，其余编号在同一路径内指代特定内容。合并只对比第一父提交。权限、符号链接、子模块及独立侧枝不计。">Only regular files on the first-parent chain count. State 0 means absent. Other numbers identify content within a path. Mode changes, symlinks, submodules and separate side-branch commits are outside the comparison.</p>
+</details>
+<a href="https://github.com/zaki-zzz/RepoMuseum" target="_blank" rel="noreferrer">GitHub ↗</a>
+</footer>
+<script type="application/json" id="data">{"slug":"psf/requests","frames":[{"sha":"91a3eabd3dcc4d7f36dd8249e4777a90ef9b4305","merger":false},{"sha":"976e19c44a2a148daa8ae19854d8111bad0930f6","merger":false},{"sha":"74a21845077a8c936cb708b0dfc9b00fff1ab0f5","merger":false},{"sha":"07d1503938d1af56558bd8945b4f6457d0434a5d","merger":false},{"sha":"a7dc40eb54c073d97184eb302f20433336425a0f","merger":false},{"sha":"f5ff0840401b7d645a0dd364c48e1274b32e0891","merger":false},{"sha":"54594cd14b91873a17c66fb2782e6b35620027e2","merger":false},{"sha":"55b0f3bc6398acc1dc51fd9d353cc5655542f3d0","merger":true},{"sha":"051dd39b7be6eb1e98304949168098ff232f7d24","merger":false},{"sha":"a0748efe73cf5a20823f5375abf7c3453f8b2faa","merger":true},{"sha":"6384acf77194f5fc84f7468471a4a3ef967b4a42","merger":false},{"sha":"c0d216f6ee2e5af4aaae568c92c91bc65c067ee8","merger":true},{"sha":"0f8dbd04b16f6d104149eac8cb9f4e2a644e87c4","merger":false},{"sha":"fad00b714df7c43fe2f3b6ef4132a594883f0dab","merger":false},{"sha":"9e85d47670e303b5cf6e94a39fb36585294070f8","merger":false},{"sha":"b8a62f95cab4475f403a516275c22df20baf5d55","merger":false},{"sha":"a74328ec12d666d49df006cbe53fd9536b3a1df4","merger":false},{"sha":"46717babbdb5cfe8a0a5957c6b55754544c40979","merger":false},{"sha":"d197ceb3c5b26d650781b9762978bd94366d165b","merger":false},{"sha":"5242c2b5a5df3cc08a40e3f0c1263a5defb2c9b0","merger":false},{"sha":"3ed54b9df0c8b5b2c43082dc382cceaa1c6701ad","merger":false},{"sha":"e75df936a9191ae57a810782f2ff5b474a657a4f","merger":false},{"sha":"37f3764677c1803a022ec6ff18d9191d7317500a","merger":false},{"sha":"c8b1eca90b54eb364c20d2349b03d3887ab8cb31","merger":false},{"sha":"fc434a14791e0a73349f398cdc04d4bed5181a3f","merger":false},{"sha":"116199265fc397baeb8b645b5c876145fba546af","merger":false},{"sha":"32ca5fa784e0121f8f28641511117149c38ffd42","merger":true},{"sha":"6d08ce3e840fa7b8078fa32d4dbe740629b8f2b7","merger":false},{"sha":"add74f4ca1f9cabe725d441cff0f64b9259acf3b","merger":false},{"sha":"c60feea6ec289b5e0b581f20c18387f96f1baa42","merger":true},{"sha":"23ddb4c59d1330250ebc55e38ee0f1f0041aa248","merger":false},{"sha":"bf604f653c9e26eaf7b578b09a523f703e5d23dc","merger":false},{"sha":"cdcd6ac1f013ab6bb9e241330d362993db658125","merger":false},{"sha":"4c77183bff3867fca3e05dcd597ef81d07c4f444","merger":false},{"sha":"c6d1f7fd5ca791d93b5e7ea030ae9b14db0069de","merger":false},{"sha":"1a815d6da5f3b15020e974502de6cf4ce848f6af","merger":false},{"sha":"3a02f0ac29a77b7540c9a23bc0c1d47f9f9185a0","merger":false},{"sha":"839033a76685ae9945255fcc237e9a3a5b98a3b5","merger":false},{"sha":"1f4f8284ac9b36e892db2f19223d4889e1d31a16","merger":false},{"sha":"4e40ef3690ca047b678d4eb8270d68d4d2e7c2d5","merger":false},{"sha":"73a0138dfaa979c1dfd18872b7daa1a806c67cdf","merger":true},{"sha":"6e95fdc282f936abbcee5ef5c46c8e6f976b7c20","merger":false},{"sha":"3f53311d1cf54954b43d39d077f564b9ba9e2181","merger":true},{"sha":"71554ff2ad9bc800ddce8de564388f87602fe99d","merger":false},{"sha":"ccb4ac60421dc840b3c5ca22dc665239db02deb5","merger":false},{"sha":"acce7d1e963f7b509ea1ce02bc73a5297dabf1b7","merger":false},{"sha":"1dee8a456565076f9a68f6ef564fbb42136eb745","merger":false},{"sha":"d9906a36643958bb846d4e08cdda0b7e3d65c54d","merger":false},{"sha":"1add031fb408bc8e4d81e862c2f9460f969228c5","merger":true},{"sha":"67e097317ad19576357a9218f6b41f1b83428c84","merger":false},{"sha":"9be10d941a1f92c6a63be77e7bdb8e75f40bd4f3","merger":true},{"sha":"96bb572f322ea4f33a8b4eebddb89431cdab0430","merger":false},{"sha":"84bd24c3b62469a8dd1e60c17540d0bafc8d4172","merger":false},{"sha":"0e58f2bf99fa60db960b6fa8fc362c12950edba5","merger":false},{"sha":"4cd1b5d25d6ef6ef2087b4a9f9fbd31de9af1108","merger":false},{"sha":"eef50325a8d0e08b0599f7e58fbb40d475f2cfcc","merger":false},{"sha":"687fdc28013e65ef96d37a34919f570b017f5041","merger":false},{"sha":"a380d72e3a802d878ab5ce3050dee5b25b74c67c","merger":true},{"sha":"a7dc790a1dca2595502804cb8e3894392202e827","merger":true},{"sha":"7bc6dd0c936889fb38a4992488d191a97eb630a7","merger":true},{"sha":"6b964ed90b4eaa116d056932bd816bec401bafeb","merger":false},{"sha":"29b98b193c762736bd5157eea685078c5906a76a","merger":false}],"rows":[[".github/README.md",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],[".github/workflows/branch-protection.yml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/close-issues.yml",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/codeql-analysis.yml",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/coverage-validation.yml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/lint.yml",[1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/lock-issues.yml",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/pr-checks.yml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,3,3,4,5,5,5,5,5,5,6,6,6,6,7,7,8,9,9]],[".github/workflows/pr-orchestrator.yml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,2,3,4,5,5,5]],[".github/workflows/publish aff.yml",[0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/publish.yml",[1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/run-tests.yml",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[".github/workflows/traceability-matrix.yml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,3,3,3,4,5,6,7,8,9,10,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12,13,13,13,13,13,13,13,13,14]],[".pre-commit-config.yaml",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/documents/REQ.html",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/documents/SPEC.html",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/index.html",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/bootstrap.bundle.min.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/bootstrap.min.css",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/doorstop.css",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/general.css",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/jquery.min.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/logo-black-white.png",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/tex.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/chtml/fonts/woff-v2/MathJax_Zero.woff",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/svg.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/output/svg/fonts/tex.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/tex-mml-chtml.js",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/views/base.tpl",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/views/document_list.tpl",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/views/doorstop.tpl",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/template/views/item_list.tpl",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/traceability.csv",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pub/traceability.html",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pytest.ini",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["pytestoutput.txt",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["req/.doorstop.yml",[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ001.yml",[0,1,1,2,3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ002.yml",[0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ003.yml",[0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ004.yml",[0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ005.yml",[0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ006.yml",[0,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/REQ007.yml",[0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/documents/REQ.html",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/index.html",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/.doorstop.yml",[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC001.yml",[0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,3,3,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC002.yml",[0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC003.yml",[0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC004.yml",[0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC005.yml",[0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC006.yml",[0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC007.yml",[0,0,0,0,0,0,0,1,2,2,2,2,2,2,2,2,3,3,4,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/spec/SPEC008.yml",[0,0,0,0,0,0,0,0,0,1,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/bootstrap.bundle.min.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/bootstrap.min.css",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/doorstop.css",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/general.css",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/jquery.min.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/logo-black-white.png",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/tex.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/chtml/fonts/woff-v2/MathJax_Zero.woff",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/svg.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/output/svg/fonts/tex.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/tex-mml-chtml.js",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/views/base.tpl",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/views/document_list.tpl",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/views/doorstop.tpl",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/template/views/item_list.tpl",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/traceability.csv",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["req/traceability.html",[0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requests/req/.doorstop.yml",[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requirements/req_1.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requirements/req_2.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requirements/req_sys_001.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/req_sys_002.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_1.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requirements/specifications/spec_2.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requirements/specifications/spec_3.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["requirements/specifications/spec_rand.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]],["requirements/specifications/spec_sys_001_001.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_sys_001_002.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_sys_001_003.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_sys_002_001.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_sys_002_002.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_sys_002_003.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["requirements/specifications/spec_sys_002_004.yaml",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1]],["requirements/traceability_matrix.xlsx",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,3,3,4,4,4,5,5,6,7,8,8,8,8,8,8,8,8,8,8]],["src/requests/sessions.py",[1,1,1,1,1,1,1,2,2,3,4,5,5,5,5,5,5,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]],["tests/compare_set.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/conftest.py",[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],["tests/lis2.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/lis3.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/lis4.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/lis5.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/lis6.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/list_tests.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["tests/test_sample.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["tests/test_sample2.py",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],["traceability_matrix.xlsx",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {frames,rows,slug}=JSON.parse($("data").textContent);
+const last=frames.length-1, url="https://github.com/"+slug+"/commit/";
+const query=new URLSearchParams(location.search);
+let chinese=query.has("zh") || (!query.has("en") && navigator.language.startsWith("zh"));
+const t=(en,cn)=>chinese?cn:en;
+const labels=Array.from(document.querySelectorAll("[data-cn]"),el=>[el,el.textContent]);
+const press=(el,on)=>el.setAttribute("aria-pressed",String(on));
+const record=rows.map(([name,states])=>{
+  const events=[];
+  for(let i=1;i<=last;i++)if(states[i]!==states[i-1])events.push(i);
+  return {name,states,events,back:states[0]===states[last]};
+});
+const full=record.filter(r=>r.back).length;
+let groups,windows,filter="across",page=0,choice;
+const limit=16;
+$("size").max=last;
+$("size").value=Math.min(11,last);
+$("head").href=url+frames[last].sha;
+$("head").textContent=frames[last].sha.slice(0,8)+" ↗";
+function kind(r,a,b){
+  if(r.states[a]!==r.states[b])return "net";
+  for(let j=a+1;j<b;j++)if(r.states[j]!==r.states[a])return "loop";
+  return "steady";
+}
+function refresh(){
+  const width=Number($("size").value);
+  windows=[];
+  for(let j=last;j>0;j-=width)windows.unshift([Math.max(0,j-width),j]);
+  groups={across:[],inside:[],partial:[],all:record};
+  let sum=0,duplicate=0;
+  for(const row of record){
+    let hits=0;
+    for(const [a,b] of windows)hits+=kind(row,a,b)==="loop"?1:0;
+    row.hits=hits;
+    sum+=hits;
+    duplicate+=Math.max(0,hits-1);
+    if(row.back)groups[hits?"inside":"across"].push(row);
+    else if(hits)groups.partial.push(row);
+  }
+  $("sizeText").textContent=width+t(width===1?" step":" steps"," 步");
+  $("sum").textContent=sum;$("full").textContent=full;
+  $("evidence").textContent=t(
+    "Missed by all "+windows.length+" windows · "+groups.across.length+" paths."+
+    (groups.partial.length?" Local returns only · "+groups.partial.length+".":"")+
+    (duplicate?" Repeated counts · "+duplicate+".":""),
+    "分成 "+windows.length+" 个窗口后，有 "+groups.across.length+" 条路径跨窗才看得出恢复了原状。"+
+    (groups.partial.length?" 仅在局部恢复的有 "+groups.partial.length+" 条。":"")+
+    (duplicate?" 另有 "+duplicate+" 次重复计数。":""));
+  if(choice && filter!=="all"){
+    filter=["across","inside","partial"].find(k=>groups[k].includes(choice))??"all";
+  }
+  for(const b of $("presets").children)press(b,+b.value===width);
+  if(!groups[filter].length)filter=groups.across.length?"across":groups.inside.length?"inside":"all";
+  const words={across:t("Across boundaries","跨窗才看见"),inside:t("Also hidden locally","窗内也能看见"),
+    partial:t("Local only","仅局部复原"),all:t("All paths","全部路径")};
+  for(const [id,items] of Object.entries(groups)){
+    $(id).textContent=words[id]+" · "+items.length;
+    $(id).disabled=!items.length;
+  }
+  const word=$("search").value.toLowerCase();
+  const location=groups[filter].filter(r=>r.name.toLowerCase().includes(word)).indexOf(choice);
+  page=Math.max(0,Math.floor(location/limit));
+  show();
+}
+function paint(dst,r){
+  dst.replaceChildren(...windows.map(([a,b])=>{
+    const cell=document.createElement("i");
+    const cls=kind(r,a,b);
+    cell.style.flex=String(b-a);
+    cell.className=cls;
+    cell.title=(a+1)+"–"+b+" · "+{steady:t("Unchanged","未变"),net:t("Net change","首尾不同"),loop:t("Changed back","中途复原")}[cls];
+    return cell;
+  }));
+}
+function show(){
+  const search=$("search").value.toLowerCase();
+  const items=groups[filter].filter(r=>r.name.toLowerCase().includes(search));
+  const slice=items.slice(page*limit,(page+1)*limit);
+  for(const id of Object.keys(groups))press($(id),filter===id);
+  if(!slice.includes(choice))choice=slice[0];
+  $("prev").disabled=page===0;
+  $("next").disabled=(page+1)*limit>=items.length;
+  $("page").textContent=items.length?page+1+" / "+Math.ceil(items.length/limit):t("No paths here","没有匹配路径");
+  $("selected").hidden=!choice;
+  if(choice){
+    $("name").textContent=choice.name;
+    paint($("detail"),choice);
+    $("why").textContent=t("Full range · ","整段历史 · ")+(choice.back?t("original state restored","恢复起始状态"):t("different at the ends","首尾不同"))+
+      t(" · hidden in "," · 单窗内复原 ")+choice.hits+t(" windows. Open a step to inspect the commit."," 次。点击步号查看对应提交。");
+    $("events").replaceChildren(...choice.events.map(i=>{
+      const a=document.createElement("a");
+      a.textContent=t("Step ","第 ")+i+t(""," 步")+(frames[i].merger?t(" (merge)","（合并）"):"")+" · "+choice.states[i-1]+"→"+choice.states[i]+" ↗";
+      a.href=url+frames[i].sha;a.target="_blank";a.rel="noreferrer";
+      return a;
+    }));
+  }
+  $("list").replaceChildren(...slice.map(r=>{
+    const b=document.createElement("button"),label=document.createElement("span"),track=document.createElement("span");
+    b.className="item";label.className="path";track.className="track";
+    label.textContent=r.name;label.dir="auto";b.title=r.name;press(b,r===choice);
+    paint(track,r);b.append(label,track);
+    b.onclick=()=>{choice=r;show();$("selected").scrollIntoView({block:"nearest"});};
+    return b;
+  }));
+}
+function translate(){
+  document.documentElement.lang=t("en","zh-CN");
+  document.title="RepoMuseum · "+slug+t(" review windows"," 分窗实验");
+  for(const [el,en] of labels)el.textContent=t(en,el.dataset.cn);
+  $("lang").textContent=t("简体中文","English");
+  $("scope").textContent=slug+" · "+last+t(" first-parent steps"," 次第一父链变化");
+  $("lead").textContent=t(
+    "These commits touched "+record.length+" paths. Only "+(record.length-full)+" differ at the two ends. Adjust the window size and watch which paths disappear from the count.",
+    "一共动过 "+record.length+" 条路径，首尾只看到 "+(record.length-full)+" 条差异。拖动滑块，看看哪些变化跨过了窗口边界。");
+  $("search").placeholder=t("Find a path…","查找路径…");
+  $("search").setAttribute("aria-label",$("search").placeholder);
+  $("presets").replaceChildren(...[...new Set([1,5,11,20,last].filter(i=>i<=last))].map(i=>{
+    const b=document.createElement("button");
+    b.value=i;b.textContent=i===last?t("Full range","整段"):String(i);
+    b.onclick=()=>{$("size").value=i;refresh();};
+    return b;
+  }));
+  refresh();
+}
+$("lang").onclick=()=>{chinese=!chinese;translate();};
+$("size").oninput=refresh;
+$("search").oninput=()=>{page=0;show();};
+for(const id of ["across","inside","partial","all"])$(id).onclick=()=>{filter=id;page=0;choice=null;show();};
+$("prev").onclick=()=>{page--;show();};
+$("next").onclick=()=>{page++;show();};
+translate();
+</script>
+</body>
+</html>

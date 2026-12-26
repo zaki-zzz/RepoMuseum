@@ -14,6 +14,12 @@ Four commits in [Requests #6986](https://github.com/psf/requests/pull/6986) touc
 
 Paste a public PR link such as `https://github.com/sindresorhus/ky/pull/745`. Each window starts with a baseline and replays up to eleven first-parent steps. **Earlier** and **Later** share a boundary frame. The total above the city counts each path once across visited windows. The sidebar and JSON cover just the current window. [Evidence, limits and Git commands](PULLS.md)
 
+## Why do six reviews find 58 hidden paths when the full history finds 120?
+
+[Drag the window size from 11 to 61 →](https://zaki-zzz.github.io/RepoMuseum/windows.html?en) Watch the first file. It appears at step 21 and disappears at step 30, across a boundary between reviews. Both changes look permanent in their individual windows.
+
+This standalone report follows the 61 first-parent steps of [Requests #6998](https://github.com/psf/requests/pull/6998). It runs without API calls. [Generate a report from any local Git history](PULLS.md#long).
+
 ## Explore a repository
 
 **In eight Ky commits, 34 paths changed. A diff of the first and last commits shows 25. Where did the other nine go?**

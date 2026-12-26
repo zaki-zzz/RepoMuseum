@@ -135,6 +135,7 @@ export function run(){
     $("offline").hidden=true;
     $("offline").href="https://github.com/zaki-zzz/RepoMuseum/blob/main/"+t("README.md","README.zh-CN.md")+"#offline";
     $("gallery").href="gallery.html?"+t("en","zh");
+    if($("study"))$("study").href="windows.html?"+t("en","zh");
     $("rail").setAttribute("aria-label",t("Commits","提交"));
     $("url").setAttribute("aria-label",t("Public GitHub repository or pull request URL","公开 GitHub 仓库或 PR 网址"));
     $("search").placeholder=t("Find a path…","搜索文件路径…");
