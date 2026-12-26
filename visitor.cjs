@@ -22,7 +22,12 @@ const stats=async(p,expected)=>assert.deepEqual((await p.locator("#counts strong
     p.setDefaultTimeout(9000);
     const calls=[];
     p.on("pageerror",e=>errors.push(e.message));
-    p.on("console",m=>{if(m.type()==="error")errors.push(m.text());});
+    p.on("console",m=>{
+      if(m.type()!=="error")return;
+      if(scenario==="quota" && m.location().url.startsWith("https://api.github.com/repos/demo/sample/commits")
+         && m.text().includes("403"))return;
+      errors.push(m.text());
+    });
     let scenario="normal";
     await p.context().setOffline(true);
     await p.context().route(/^https?:/,async route=>{
@@ -33,6 +38,12 @@ const stats=async(p,expected)=>assert.deepEqual((await p.locator("#counts strong
       assert.ok(!req.headers().authorization && !req.headers().cookie);
       assert.ok(u.pathname.startsWith("/repos/demo/sample/"));
       if(scenario==="hang")return;
+      if(scenario==="quota"){
+        await route.fulfill({status:403,body:"",headers:{"Access-Control-Allow-Origin":"*",
+          "Access-Control-Expose-Headers":"x-ratelimit-remaining, x-ratelimit-reset",
+          "x-ratelimit-remaining":"0","x-ratelimit-reset":String(Math.floor(Date.now()/1000)+1800)}});
+        return;
+      }
       const commits=u.pathname.endsWith("/commits");
       const i=parseInt(u.pathname.split("/").at(-1),16)-10;
       const data=commits?[row(3),row(2),row(1)]:{
@@ -119,6 +130,18 @@ const stats=async(p,expected)=>assert.deepEqual((await p.locator("#counts strong
     const [apiExport]=await Promise.all([p.waitForEvent("download"),p.click("#export")]);
     const raw=fs.readFileSync(await apiExport.path(),"utf8");
     assert.doesNotMatch(raw,/personal-name|PRIVATE-MESSAGE/);
+    await p.click("#fetch");
+    await p.waitForFunction(()=>document.getElementById("feedback").textContent.includes("1 次请求"));
+    assert.equal(calls.length,5);
+    scenario="quota";await p.click("#fetch");
+    await p.locator("#offline").waitFor();
+    assert.match(await text(p,"#feedback"),/本地时间 \d+:\d+:\d+/);
+    assert.match(await p.getAttribute("#offline","href"),/README.zh-CN.md#offline$/);
+    await stats(p,[3,1,2]);
+    await p.setInputFiles("#import",await apiExport.path());
+    await p.waitForFunction(()=>document.getElementById("coverage").textContent.includes("已导入"));
+    assert.equal(await p.locator("#offline").isVisible(),false);
+    // Imported files must never seed an online build, even with matching tree IDs.
     scenario="partial";await p.click("#fetch");
     await p.locator("#feedback.error").waitFor();
     assert.match(await text(p,"#feedback"),/不完整/);

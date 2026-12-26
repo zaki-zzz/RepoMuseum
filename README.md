@@ -24,6 +24,19 @@ Paste a public URL such as `https://github.com/zaki-zzz/LanMend` and choose **Bu
 
 These are selected historical windows. A live build starts from today's default branch. Renames count as path removal and addition. A path disappearing does not establish that its code was lost. [Limits, pinned commits and independent Git checks](TRAILS.md)
 
+<a id="offline"></a>
+## Run from local Git
+
+With a trusted full clone, Python 3.10+ and recent Git, use `export_trail.py` from source or the offline ZIP. For example, if LanMend is cloned next to RepoMuseum, run this from RepoMuseum.
+
+~~~sh
+python export_trail.py ../LanMend zaki-zzz/LanMend lanmend.json
+~~~
+
+Open `index.html` and choose **Open JSON**. The script reads up to eight committed snapshots ending at local HEAD. To replay a specific window, append `--tip` followed by a full 40-character commit ID. It does not fetch, check out files or include working changes. Use a fresh output name. The owner and repository name label GitHub evidence links. Check that label and the exported paths before sharing.
+
+A live refresh in the same tab checks the commit list and reuses matching trees from the last successful online exhibit. Importing JSON clears this reuse. When GitHub reports an exhausted primary quota, the viewer shows the expected local reset time if available.
+
 ## Python import gallery
 
 [Explore the Python collection](https://zaki-zzz.github.io/RepoMuseum/gallery.html?en) or open `gallery.html` locally in a WebGL 2 browser. This separate gallery retains import arcs, tags and contributor views.

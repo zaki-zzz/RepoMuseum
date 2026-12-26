@@ -26,6 +26,7 @@ export function run(){
     b.textContent=label;b.onclick=action;pressed(b,selected);return b;
   }
   function status(s,err=false){
+    $("offline").hidden=true;
     txt("feedback",s);$("feedback").classList.toggle("error",err);
   }
   function caption(){
@@ -47,6 +48,8 @@ export function run(){
     document.title="RepoMuseum · "+t("Between commits","提交之间");
     for(const [el,en] of titles)el.textContent=t(en,el.dataset.zh);
     txt("lang",t("简体中文","English"));
+    $("offline").hidden=true;
+    $("offline").href="https://github.com/zaki-zzz/RepoMuseum/blob/main/"+t("README.md","README.zh-CN.md")+"#offline";
     $("gallery").href="gallery.html?"+t("en","zh");
     $("rail").setAttribute("aria-label",t("Commits","提交"));
     $("url").setAttribute("aria-label",t("Public GitHub URL","公开 GitHub 仓库网址"));
@@ -220,11 +223,12 @@ export function run(){
     network:["Unable to reach GitHub. Check the connection or repository name.","无法连接 GitHub，请检查网络或仓库名称。"]
   };
   let latest,latestSource;
-  function extra(input,src){
+  function extra(input,src,calls){
     const checked=validate(input);
     latest=checked;latestSource=src;
     load(checked,src);
-    status(t("Opened ","已打开 ")+checked.slug);
+    const usage=calls?t(" · "+calls+" API request"+(calls===1?"":"s")," · "+calls+" 次请求"):"";
+    status(t("Opened ","已打开 ")+checked.slug+usage);
   }
   $("start").onsubmit=async e=>{
     e.preventDefault();if(controller)return;
@@ -234,12 +238,22 @@ export function run(){
     const timer=setTimeout(()=>{timeout=true;controller.abort();},90000);
     status(t("Reading commits…","读取提交中…"));
     try{
+      let calls=0;
       const result=await collect($("url").value,{signal:controller.signal,
+        previousLive:latestSource==="online"?latest:undefined,
+        fetcher:(...args)=>{calls++;return fetch(...args);},
         onProgress:(i,n)=>status(t("Reading trees ","读取文件树 ")+i+"/"+n)});
-      extra(result,"online");
+      extra(result,"online",calls);
     }catch(e){
       if(e.name==="AbortError")status(timeout?t("Timed out.","请求超时。"):t("Cancelled.","已取消。"));
-      else status(t(...(Object.hasOwn(errors,e.message)?errors[e.message]:errors.format)),true);
+      else {
+        if(e.message==="rate" && e.resetAt){
+          const when=new Date(e.resetAt).toLocaleTimeString(zh?"zh-CN":"en-US",{hourCycle:"h23"});
+          status(t("GitHub API limit reached. Local reset time ≈ ","GitHub 接口额度已用完，预计本地时间 ")+
+                 when+t(". Open a JSON exhibit now."," 恢复。现在可打开展品 JSON。"),true);
+        }else status(t(...(Object.hasOwn(errors,e.message)?errors[e.message]:errors.format)),true);
+        $("offline").hidden=!["rate","network","truncated"].includes(e.message);
+      }
     }finally{clearTimeout(timer);controller=null;pending(false);}
   };
   $("cancel").onclick=()=>controller?.abort();

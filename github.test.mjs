@@ -27,6 +27,42 @@ const from = (replies, options = {}) => collect(url, {
   },
 });
 
+test("a live refresh uses 9, 1 or 2 requests for cold, unchanged or +1 tree", async () => {
+  const response = n => tree(n + 100, blob("app", n, id(500+n)));
+  const history = n => Array.from({length:8}, (_, i) => row(n-i,[n-i-1]));
+  const first = [history(9), ...Array.from({length:8}, (_,i)=>response(i+2))];
+  assert.equal(first.length, 9);
+  const previousLive = await from(first);
+  assert.equal(first.length, 0);
+  const same = [history(9)];
+  assert.deepEqual(await from(same,{previousLive}),previousLive);
+  assert.equal(same.length, 0);
+  const next = [history(10),response(10)];
+  const fresh = await from(next,{previousLive});
+  assert.equal(next.length, 0);
+  assert.deepEqual(fresh.frames.slice(0,-1),previousLive.frames.slice(1));
+  assert.equal(fresh.frames.at(-1).files[0][1],10);
+  assert.equal(previousLive.frames[0].sha,id(2));
+  const other = {...previousLive,slug:"another/repo"};
+  const different = [[row(2)],response(2)];
+  await from(different,{previousLive:other});
+  assert.equal(different.length, 0);
+  await assert.rejects(from([[row(3,[2],199),row(2)],tree(199,blob("app",99,id(502)))],
+    {previousLive}),{message:"format"});
+});
+
+test("give a local reset time only for a known exhausted primary limit", async () => {
+  const future = Math.floor(Date.now()/1000)+1200;
+  for (const [remaining, reset, expected] of [
+    ["0",future,future*1000],["1",future,undefined],["0",future-3600,undefined],
+    ["0","bogus",undefined],["0",future+86400,undefined],
+  ]) {
+    const headers = {"x-ratelimit-remaining":remaining,"x-ratelimit-reset":String(reset)};
+    await assert.rejects(from([new Response(null,{status:403,headers})]),
+      e=>e.message==="rate" && e.resetAt===expected);
+  }
+});
+
 test("only canonical GitHub HTTPS repository URLs", () => {
   assert.equal(parseRepo("  " + url + ".git/  "), "example/demo");
   assert.equal(parseRepo("https://github.com/A-Org/.github"), "A-Org/.github");

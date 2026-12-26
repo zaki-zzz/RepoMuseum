@@ -40,6 +40,12 @@ Each response is limited to 8 MiB decoded and each snapshot to 12,000 ordinary f
 
 响应解码后每次上限 8 MiB，每帧最多 12,000 个普通文件。计数覆盖所有纳入的路径，画面优先显示遗漏和变动路径，最多 300 栋。下拉框列出前 400 个匹配项，可在当前分类内搜索。选择未画出的路径后会替换末位地块。JSON 导入导出限 16 MiB，导入只检查结构，不能验证来源。只支持公开 GitHub 仓库。
 
+## Refresh checks · 刷新验证
+
+The browser keeps the most recent extra exhibit in memory. An online refresh reuses only identical root tree IDs from a successful live build of the same repository. Every refresh reads a new first-parent chain. Imported JSON cannot seed the cache. [GitHub response headers](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) supply the optional reset estimate. The UI never retries automatically.
+
+以 8 帧对应 8 棵不同文件树为例，模拟测试首次生成、原样重新生成、新增 1 帧且复用其余 7 帧，分别断言 9、1、2 次请求。只复用同一仓库上次在线成功读取且根树编号匹配的文件树。每次都重新取提交链。页面不自动重试，关闭页面不会保留数据。见 [测试代码](github.test.mjs) 和 [本地导出](README.zh-CN.md#offline)。
+
 ## Related work · 同类工具
 
 [CodeMap](https://github.com/joellithgow95/codemap) uses a browser-based GitHub timeline. [CodeCity-3D](https://github.com/Marchie-seven/CodeCity-3D) offers first-person traversal. [Repo Atlas](https://github.com/miuzel/repo-atlas) maps Git history offline. [codecity](https://github.com/thalida/codecity) marks deleted plots. [git-cities](https://github.com/elwoodradley/git-cities) records rename events. RepoMuseum focuses on the difference between two comparison methods and links the result back to each step.

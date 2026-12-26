@@ -41,7 +41,15 @@ async function getJSON(url, fetcher, signal) {
     response.body?.cancel().catch(() => {});
     checkAbort(signal);
     const status = response.status;
-    if (status === 403 || status === 429) throw new Error("rate");
+    if (status === 403 || status === 429) {
+      const error = new Error("rate");
+      const reset = response.headers.get("x-ratelimit-reset");
+      if (response.headers.get("x-ratelimit-remaining") === "0" && /^\d{10}$/.test(reset)) {
+        const delay = Number(reset) * 1000 - Date.now();
+        if (delay > 0 && delay <= 86400000) error.resetAt = Number(reset) * 1000;
+      }
+      throw error;
+    }
     if (status === 404 || status === 401) throw new Error("private");
     if (status === 409) throw new Error("empty");
     throw new Error(response.ok ? "size" : "network");
@@ -149,13 +157,22 @@ function filesOf(data, tree, sizes) {
  * A gap is a shorter continuous exhibit, never an invented parent edge.
  */
 export async function collect(url, {
-  limit = 8, signal, onProgress = () => {}, fetcher = globalThis.fetch,
+  limit = 8, signal, previousLive, onProgress = () => {}, fetcher = globalThis.fetch,
 } = {}) {
   const slug = parseRepo(url);
   requireValue(Number.isInteger(limit) && limit >= 3 && limit <= 12, "limit");
   const get = path => getJSON("https://api.github.com/repos/" + slug + path, fetcher, signal);
   const { frames, stop } = firstParents(await get("/commits?per_page=100"), limit);
   const trees = new Map(), sizes = new Map();
+  // Always refresh the commit chain. Reuse only matching live trees on it.
+  if (previousLive?.slug === slug) {
+    const needed = new Set(frames.map(frame => frame.tree));
+    for (const {tree, files} of previousLive.frames) {
+      if (!needed.has(tree)) continue;
+      trees.set(tree, files);
+      for (const [, size, sha] of files) sizes.set(sha, size);
+    }
+  }
   let done = 0;
   for (const frame of frames) {
     checkAbort(signal);

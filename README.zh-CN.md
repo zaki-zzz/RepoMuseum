@@ -24,6 +24,19 @@
 
 表中是选定的历史窗口。输入网址会从默认分支最新提交开始取样。改名按一删一增处理，路径消失不能直接推断代码被丢弃。[适用范围、固定提交与复算方法](TRAILS.md)
 
+<a id="offline"></a>
+## 用本地 Git 生成展品
+
+已有可信的完整克隆时，可用源码或离线包中的 `export_trail.py`，需要 Python 3.10+ 和新版 Git。假设 LanMend 和 RepoMuseum 放在同一目录下，在 RepoMuseum 内执行下面的命令。
+
+~~~sh
+python export_trail.py ../LanMend zaki-zzz/LanMend lanmend.json
+~~~
+
+打开 `index.html`，点「打开展品」选择生成的 JSON。默认读取本地 HEAD 及其第一父链，合计最多 8 帧。也可在末尾追加 `--tip` 和完整的 40 位提交编号，回看以前的窗口。程序离线读取 Git 对象，不检出文件，不包含工作区未提交的改动。请使用新的输出文件名。第二个参数决定 GitHub 证据链接的目标，分享前核对它和导出的文件路径。
+
+同一标签页内重新生成城市时，浏览器重新读取提交列表，复用上一次在线展品中相同的文件树。导入 JSON 会清除这份复用数据。GitHub 返回主额度已耗尽和有效的重置时间时，页面按本地时间提示预计何时恢复。
+
 ## Python 导入关系展馆
 
 [进入展馆](https://zaki-zzz.github.io/RepoMuseum/gallery.html?zh) 或在支持 WebGL 2 的浏览器中打开 `gallery.html`。此展馆保留 Python 导入关系、版本标签和贡献者视图。
@@ -32,9 +45,9 @@
 
 ## 三条参观路线
 
-- **TableGuard**　选中 `queue_window.py`，查看与它相连的导入关系。拖动旋转，滚轮缩放，点 Reset view 返回全景。
+- **TableGuard**　选中 `queue_window.py`，查看与它相连的导入关系。拖动旋转，滚轮缩放，点重置视角返回全景。
 - **DemandForecast**　比较两个版本标签。标签差异统计所有文件，天际线只展示 Python 文件，所以有些提交不会改变城市。
-- **ItsDangerous**　点 Replay，在时间轴上用方向键查看十二个快照。点击变更摘要可回到原始提交。相邻快照之间可能跨过多次提交。
+- **ItsDangerous**　点回放，在时间轴上用方向键查看十二个快照。点击变更摘要可回到原始提交。相邻快照之间可能跨过多次提交。
 
 与 [CodeCity](https://github.com/grahambrooks/codecity) 类似，每座建筑代表一个文件。每条路径在回放期间保留固定地块，高度按文件字节数取对数。琥珀色弧线表示推断的导入，详情面板用箭头标方向。
 

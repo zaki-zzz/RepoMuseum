@@ -9,6 +9,7 @@
 <meta name="description" content="Paste a public GitHub URL and step inside its history. Find files that appeared and vanished between two versions. 在 3D 城市里看首尾对比遗漏了什么。">
 <meta property="og:title" content="RepoMuseum · What did the diff miss?">
 <meta property="og:image" content="https://zaki-zzz.github.io/RepoMuseum/city-preview.png">
+<link rel="icon" href="museum.svg">
 <link rel="stylesheet" href="museum.css">
 <script defer src="trails.js"></script>
 <script defer src="city.js"></script>
@@ -24,7 +25,8 @@
  <nav><button id="lang">简体中文</button><a href="https://github.com/zaki-zzz/RepoMuseum" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
 </header>
 <div class="sub">
- <span id="feedback" role="status" aria-live="polite" data-zh="提交后浏览器直接请求 GitHub，最多 9 次。只填公开仓库。">Public repos only. Build sends up to 9 requests directly to GitHub.</span>
+ <span><span id="feedback" role="status" aria-live="polite" data-zh="提交后浏览器直接请求 GitHub，最多 9 次。只填公开仓库。">Public repos only. Build sends up to 9 requests directly to GitHub.</span>
+ <a id="offline" hidden target="_blank" rel="noreferrer" data-zh="用本地 Git 导出 ↗">Export from Git ↗</a></span>
  <div><button id="export" data-zh="导出展品 ↓">Export JSON ↓</button><button id="open" data-zh="打开展品 ↑">Open JSON ↑</button><input id="import" type="file" accept=".json" hidden></div>
 </div>
 <main>
