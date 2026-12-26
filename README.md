@@ -1,6 +1,20 @@
-# RepoMuseum · What did the diff miss?
+# RepoMuseum · Replay a pull request in 3D
 
 [简体中文](README.zh-CN.md) · [Open the 3D museum](https://zaki-zzz.github.io/RepoMuseum/?en) · [Download the offline viewer](https://github.com/zaki-zzz/RepoMuseum/releases) · [Audit the counts](TRAILS.md)
+
+[**43 paths disappeared. Can you still find the files? →**](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)
+
+[![A violet arc links the vanished req path to matching content in pub](pull-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)
+
+Four commits in [Requests #6986](https://github.com/psf/requests/pull/6986) touched **108 paths**. Only **65** differed at the two ends. Of the 43 paths that appeared and vanished in between, **39** have a byte-for-byte match elsewhere in the last snapshot.
+
+1. Click **Last seen** to visit the old file under `req/`.
+2. Click **Trace match** to see the empty plot connected to `pub/`. Open the violet path, then use **Same content** to jump back.
+3. Try [Ky #745](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=ky-pr-745&frame=4&scope=hidden&path=source%2Fcore%2FKy.ts). A file changed without changing size. Click **5 · Restored** to see its original contents return.
+
+Paste a public PR link such as `https://github.com/sindresorhus/ky/pull/745`. Each window starts with a baseline and replays up to eleven first-parent steps. **Earlier** and **Later** share a boundary frame. The total above the city counts each path once across visited windows. The sidebar and JSON cover just the current window. [Evidence, limits and Git commands](PULLS.md)
+
+## Explore a repository
 
 **In eight Ky commits, 34 paths changed. A diff of the first and last commits shows 25. Where did the other nine go?**
 
@@ -10,7 +24,7 @@
 
 ## Try your repository
 
-Paste a public URL such as `https://github.com/zaki-zzz/LanMend` and choose **Build city**. The browser reads ordinary file metadata across languages. No installation or access token required. Only building a new city contacts the GitHub API. The three pinned exhibits, both languages and JSON import run offline. External evidence links open GitHub.
+Paste a public URL such as `https://github.com/zaki-zzz/LanMend` and choose **Build city**. The browser reads ordinary file metadata across languages. No installation or access token required. Building a city or paging through a live PR contacts the GitHub API. The five pinned exhibits, both languages and JSON import run offline. External evidence links open GitHub.
 
 - **Touched** counts distinct paths changed at any step. **Net diff** shows those that differ at the endpoints. **Missed** lists the remainder, including paths restored to their original content. **All paths** also includes unchanged files.
 - Drag to orbit, scroll to zoom, click a building or use **Flat map**. Step through commits with the arrow keys. A white outline tracks the selection, including when it disappears. The plot stays fixed. Building height scales with log byte size.
@@ -22,7 +36,7 @@ Paste a public URL such as `https://github.com/zaki-zzz/LanMend` and choose **Bu
 | [Flask · two SVG paths](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=flask&scope=hidden&frame=6) | 33 | 31 | 2 |
 | [Veritas · restored README](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=Veritas-Context-Lab&scope=hidden&frame=8) | 26 | 25 | 1 |
 
-These are selected historical windows. A live build starts from today's default branch. Renames count as path removal and addition. A path disappearing does not establish that its code was lost. [Limits, pinned commits and independent Git checks](TRAILS.md)
+These are selected historical windows. A repository link starts from the default branch tip. Renames count as path removal and addition. A path disappearing does not establish that its code was lost. [Limits, pinned commits and independent Git checks](TRAILS.md)
 
 <a id="offline"></a>
 ## Run from local Git

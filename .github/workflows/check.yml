@@ -22,3 +22,14 @@ jobs:
       - run: git diff --exit-code -- city.js
       - run: npx --no-install playwright-core install --with-deps chromium
       - run: npm test
+      - name: Compare both pinned PR snapshots to bare Git
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git init -q --bare "$RUNNER_TEMP/requests"
+          git init -q --bare "$RUNNER_TEMP/ky"
+          git -C "$RUNNER_TEMP/requests" fetch --depth=6 --no-tags --filter=blob:none https://github.com/psf/requests.git refs/pull/6986/head
+          git -C "$RUNNER_TEMP/ky" fetch --depth=6 --no-tags --filter=blob:none https://github.com/sindresorhus/ky.git refs/pull/745/head
+          python -B audit_pulls.py "$RUNNER_TEMP/requests" "$RUNNER_TEMP/ky"
+      - name: Import both real PRs in Chromium and compare to pinned data
+        if: github.event_name == 'workflow_dispatch'
+        run: node replay.cjs --live

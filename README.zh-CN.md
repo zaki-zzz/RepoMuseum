@@ -1,6 +1,20 @@
-# RepoMuseum · 首尾对比漏掉了什么？
+# RepoMuseum · 在 3D 城市里回放 GitHub PR
 
 [English](README.md) · [打开 3D 展馆](https://zaki-zzz.github.io/RepoMuseum/?zh) · [下载离线版](https://github.com/zaki-zzz/RepoMuseum/releases) · [复算数据](TRAILS.md)
+
+[**43 条路径消失了，文件还在吗？→**](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=requests-pr-6986)
+
+[![紫色弧线连起 req 下消失的路径和 pub 下的同内容文件](pull-preview.zh.png)](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=requests-pr-6986)
+
+[Requests #6986](https://github.com/psf/requests/pull/6986) 的四次提交动过 **108 条路径**，首尾只有 **65 条**存在差异。中途出现又消失的 43 条路径里，**39 条**的最后一版内容仍能在末帧找到。
+
+1. 点「最后出现」，回到 `req/` 下的旧文件。
+2. 点「查看连线」，沿紫色弧线从空地找到 `pub/` 下的同内容文件。点紫色卡片内的路径跳过去，再点「回到同内容旧路径」回来。
+3. 换到 [Ky #745](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=ky-pr-745&frame=4&scope=hidden&path=source%2Fcore%2FKy.ts)。这个文件有一次内容变了、长度却没变。点「5 · 恢复原样」，看它回到最初版本。
+
+可直接粘贴公开 PR 地址，例如 `https://github.com/sindresorhus/ky/pull/745`。每窗显示一个起点和最多 11 次第一父链变化。长 PR 用「更早」「更新」翻页，两窗共享一个边界帧。地图上方按已浏览的连续窗口去重，右栏和导出只计当前窗口。[原始证据、边界与本地复算](PULLS.md#cn)
+
+## 回放整个仓库的一个时间段
 
 **Ky 的连续 8 次提交里，有 34 条文件路径发生过变化。只看首尾两个版本，能看到 25 条。另外 9 条去了哪里？**
 
@@ -10,7 +24,7 @@
 
 ## 试试自己的仓库
 
-粘贴公开仓库地址，例如 `https://github.com/zaki-zzz/LanMend`，点「生成城市」。浏览器直接读取 GitHub 的普通文件元数据，支持多种语言，无需安装或填写令牌。只有生成新城市才请求 GitHub 接口。三个固定展品、语言切换和导入 JSON 均可离线使用。证据链接会打开 GitHub。
+粘贴公开仓库地址，例如 `https://github.com/zaki-zzz/LanMend`，点「生成城市」。浏览器直接读取 GitHub 的普通文件元数据，支持多种语言，无需安装或填写令牌。生成新城市和在线 PR 翻页时会请求 GitHub 接口。五个固定展品、语言切换和导入 JSON 均可离线使用。证据链接会打开 GitHub。
 
 - **逐次变化**统计窗口里曾经变化的路径，每条只计一次。**首尾差异**只看起点和终点。**被遗漏**列出前两者的差集，包括改动后又恢复原样的文件。点「浏览全部路径」也能看未变的文件。
 - 拖动旋转，滚轮缩放，点选建筑或切到平面图。左右方向键切换提交。白色轮廓跟随当前选择，文件消失仍保留原地块。建筑高度按字节数取对数。
@@ -22,7 +36,7 @@
 | [Flask · 两条 SVG 路径](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=flask&scope=hidden&frame=6) | 33 | 31 | 2 |
 | [Veritas · 恢复原样的 README](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=Veritas-Context-Lab&scope=hidden&frame=8) | 26 | 25 | 1 |
 
-表中是选定的历史窗口。输入网址会从默认分支最新提交开始取样。改名按一删一增处理，路径消失不能直接推断代码被丢弃。[适用范围、固定提交与复算方法](TRAILS.md)
+表中是选定的历史窗口。输入仓库首页地址时，从默认分支最新提交开始取样。改名按一删一增处理，路径消失不能直接推断代码被丢弃。[适用范围、固定提交与复算方法](TRAILS.md)
 
 <a id="offline"></a>
 ## 用本地 Git 生成展品

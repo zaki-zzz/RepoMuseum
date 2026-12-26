@@ -5,7 +5,7 @@ const safe=ok=>{if(!ok)throw Error("format");};
 export function validate(input){
   safe(input && typeof input.slug==="string" && parseRepo("https://github.com/"+input.slug)===input.slug);
   const {slug,stop}=input;
-  safe(["limit","root","gap"].includes(stop));
+  safe(["limit","root","gap","pull"].includes(stop));
   safe(Array.isArray(input.frames) && input.frames.length>=1 && input.frames.length<=12);
   const seen=new Set(),sizes=new Map(),trees=new Map();
   let previous;
@@ -37,6 +37,20 @@ export function validate(input){
   safe(!seen.has(frames[0].parent));
   if(stop==="root")safe(frames[0].parent===null);
   if(stop==="gap")safe(frames[0].parent!==null);
+  if(stop==="pull"){
+    const pr=input.pull;
+    safe(pr && typeof pr==="object" && !Array.isArray(pr));
+    const {number,total,head,offset,depth,merges}=pr;
+    safe(Number.isInteger(number) && number>0 && number<1e10 && hex(head));
+    safe(Number.isInteger(total) && Number.isInteger(depth) && depth>0 && total>=depth && total<=250);
+    safe(Number.isInteger(offset) && offset>=0 && offset<depth && offset%11===0);
+    safe(frames.length===Math.min(11,depth-offset)+1);
+    safe(offset===0?head===frames.at(-1).sha:!seen.has(head) && frames[0].parent!==head);
+    safe(Array.isArray(merges) && merges.every((i,j)=>Number.isInteger(i) &&
+      i>0 && i<frames.length && (!j || i>merges[j-1])));
+    return {slug,stop,frames,pull:{number,total,head,offset,depth,merges:[...merges]}};
+  }
+  safe(!Object.hasOwn(input,"pull"));
   return {slug,stop,frames};
 }
 
@@ -68,7 +82,25 @@ export function analyze(data){
   const order={brief:0,back:0,net:1,still:2};
   rows.sort((a,b)=>order[a.kind]-order[b.kind] || b.events.length-a.events.length ||
             (a.events[0]?.i??0)-(b.events[0]?.i??0) || (a.path<b.path?-1:a.path>b.path?1:0));
-  return {rows,paths,seen,endpoints,hidden:seen-endpoints};
+  // Index final paths once. Many empty files can share one blob, so keep
+  // shared buckets instead of copying the candidates into each row.
+  const final=new Map();
+  for(const row of rows){
+    const hash=row.states.at(-1)?.hash;
+    if(!hash)continue;
+    if(!final.has(hash))final.set(hash,[]);
+    final.get(hash).push(row.path);
+  }
+  const matches=new Map();
+  for(const row of rows){
+    if(row.states.at(-1))continue;
+    const last=row.states.findLastIndex(Boolean);
+    const {hash}=row.states[last];
+    matches.set(row.path,{last,hash,targets:final.get(hash)??[]});
+  }
+  const brief=rows.filter(row=>row.kind==="brief");
+  const kept=brief.filter(row=>matches.get(row.path).targets.length);
+  return {rows,paths,seen,endpoints,hidden:seen-endpoints,matches,brief:brief.length,kept};
 }
 
 export const hidden=r=>r.kind==="brief" || r.kind==="back";

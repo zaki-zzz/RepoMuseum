@@ -53,7 +53,7 @@ const stats=async(p,expected)=>assert.deepEqual((await p.locator("#counts strong
         ]};
       await route.fulfill({status:200,json:data,headers:{"Access-Control-Allow-Origin":"*"}});
     });
-    await p.goto(url+"?en");
+    await p.goto(url+"?en#exhibit=ky");
     await p.locator("#canvas canvas").waitFor();
     await stats(p,[34,25,9]);
     assert.equal(await text(p,"#chosen"),"test/formdata-boundary.ts");

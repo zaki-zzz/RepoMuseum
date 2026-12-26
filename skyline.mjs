@@ -12,6 +12,18 @@ function lots(n){
   const distance=([x,z])=>(x-front)**2+(z-front)**2;
   return positions.slice(0,n).sort((a,b)=>distance(a)-distance(b));
 }
+// Distinguish identical leaf names while keeping the label legible on phones.
+function pairLabel(a,b){
+  const left=a.split("/"),right=b.split("/");
+  let i=0;
+  while(i<left.length-1 && i<right.length-1 && left[i]===right[i])i++;
+  const part=parts=>{
+    const segment=parts[i];
+    const name=segment.length>16?Array.from(segment).slice(0,13).join("")+"…":segment;
+    return name+(i<parts.length-1?"/":"");
+  };
+  return "× "+part(left)+"  ↔  "+part(right);
+}
 export function skyline(stage,marker,pick,failed){
   const canvas=document.createElement("canvas");
   const gl=canvas.getContext("webgl2",{antialias:true,alpha:true});
@@ -73,7 +85,20 @@ export function skyline(stage,marker,pick,failed){
   const line=new T.LineSegments(new T.EdgesGeometry(box),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.65,depthTest:false}));
   const ring=new T.Mesh(new T.RingGeometry(.83,.88,48),new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}));
   ring.rotation.x=-Math.PI/2;
-  scene.add(grid,slabs,towers,outline,line,ring);
+  // One arc for the selected blob. Reuse the buffers as the towers animate.
+  const violet=new T.LineBasicMaterial({color:0xc2a5ff,transparent:true,opacity:1,depthTest:false,depthWrite:false});
+  const matchBox=new T.LineSegments(new T.EdgesGeometry(box),violet);
+  const arc=new T.InstancedMesh(box,new T.MeshBasicMaterial({
+    color:0xe2c1ff,transparent:true,depthWrite:false,depthTest:false,
+  }),48);
+  arc.frustumCulled=false;
+  arc.renderOrder=2;
+  const from=new T.Vector3(),to=new T.Vector3(),dir=new T.Vector3(),axis=new T.Vector3(0,0,1);
+  const bridge=new T.Object3D(),peak=new T.Vector3();
+  const beacon=new T.Mesh(new T.SphereGeometry(.16,12,8),
+    new T.MeshBasicMaterial({color:0xdac7ff,transparent:true,depthTest:false}));
+  let paired=-1;
+  scene.add(grid,slabs,towers,outline,line,ring,matchBox,arc,beacon);
   const ray=new T.Raycaster(),anchor=new T.Vector3();
   let entries=[],selected=-1,width=1,height=1,pending=false,active=true;
   function draw(){
@@ -90,7 +115,34 @@ export function skyline(stage,marker,pick,failed){
         towers.setMatrixAt(i,matrix.makeScale(1.13,item.h,1.13).setPosition(item.x,item.h/2,item.z));
       }
       towers.instanceMatrix.needsUpdate=true;
-      const focus=entries[selected];
+      const focus=entries[selected],target=entries[paired];
+      arc.visible=matchBox.visible=beacon.visible=!!focus && !!target;
+      if(arc.visible){
+        const y=focus.alive?focus.h:focus.ghost;
+        matchBox.position.set(target.x,target.h/2,target.z);
+        matchBox.scale.set(1.23,target.h+.08,1.23);
+        const lift=3.9+.16*Math.hypot(target.x-focus.x,target.z-focus.z);
+        from.set(focus.x,y+.12,focus.z);
+        let top=Infinity;
+        for(let k=1;k<=48;k++){
+          const t=k/48;
+          to.set(focus.x+(target.x-focus.x)*t,
+            y+(target.h-y)*t+.12+4*t*(1-t)*lift,focus.z+(target.z-focus.z)*t);
+          dir.subVectors(to,from);
+          bridge.position.lerpVectors(from,to,.5);
+          bridge.scale.set(.105,.105,dir.length()+.012);
+          bridge.quaternion.setFromUnitVectors(axis,dir.normalize());
+          bridge.updateMatrix();
+          arc.setMatrixAt(k-1,bridge.matrix);
+          from.copy(to);
+          const screen=anchor.copy(to).project(camera);
+          if(screen.y>1 || screen.z>1)continue;
+          if(-screen.y<top){top=-screen.y;peak.copy(screen);}
+        }
+        if(top===Infinity)peak.set(0,-2,2);
+        arc.instanceMatrix.needsUpdate=true;
+        beacon.position.set(target.x,target.h+.12,target.z);
+      }
       outline.visible=ring.visible=!!focus;
       line.visible=!!focus && !focus.alive;
       marker.hidden=!focus;
@@ -102,6 +154,7 @@ export function skyline(stage,marker,pick,failed){
         line.scale.set(1.23,y,1.23);
         line.position.copy(outline.position);
         anchor.set(focus.x,y+.28,focus.z).project(camera);
+        if(arc.visible && peak.z<=1 && Math.abs(peak.x)<=1)anchor.copy(peak);
         marker.hidden=anchor.z>1 || Math.abs(anchor.x)>1 || Math.abs(anchor.y)>1;
         marker.style.left=Math.max(8,Math.min(width-marker.offsetWidth-8,(anchor.x+1)*width/2-marker.offsetWidth/2))+"px";
         marker.style.top=Math.max(8,Math.min(height-36,(1-anchor.y)*height/2-32))+"px";
@@ -123,13 +176,13 @@ export function skyline(stage,marker,pick,failed){
     renderer.setSize(width,height);
     camera.aspect=width/height;camera.updateProjectionMatrix();reset();
   }
-  function update(rows,frame,chosen,rebuild){
+  function update(rows,frame,chosen,rebuild,partner){
     if(rebuild){
       const positions=lots(rows.length);
       entries=rows.map((row,i)=>({x:1.5*positions[i][0],z:1.5*positions[i][1],row,h:.01}));
       towers.count=slabs.count=entries.length;
     }
-    selected=rows.indexOf(chosen);
+    selected=rows.indexOf(chosen);paired=rows.indexOf(partner);
     const altitude=size=>.23+Math.min(5.7,Math.log2(1+size/340)*.63);
     entries.forEach((item,i)=>{
       const row=rows[i],state=row.states[frame];
@@ -147,7 +200,9 @@ export function skyline(stage,marker,pick,failed){
       towers.instanceColor.needsUpdate=slabs.instanceColor.needsUpdate=true;
       slabs.instanceMatrix.needsUpdate=true;
     }
-    if(chosen)marker.textContent=(chosen.states[frame]?"":"× ")+chosen.path.split("/").at(-1).replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f]/g,"�");
+    marker.classList.toggle("matchLabel",!!partner);
+    if(chosen)marker.textContent=(partner?pairLabel(chosen.path,partner.path):
+      (chosen.states[frame]?"":"× ")+chosen.path.split("/").at(-1)).replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f]/g,"�");
     if(rebuild)reset();
     draw();
   }

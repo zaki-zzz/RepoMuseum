@@ -153,16 +153,94 @@ function filesOf(data, tree, sizes) {
   return files.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
 }
 
-/** One commit-list request and one request per distinct root tree, at most 13.
+const PAGE_STEPS = 11;
+
+// Accept the public PR and its Files/Commits tabs. No arbitrary query strings.
+export function parseTarget(value) {
+  requireValue(typeof value === "string", "url");
+  const match = /^(https:\/\/github\.com\/[^/]+\/[^/]+)\/pull\/([1-9]\d{0,9})(?:\/(?:files|commits|changes))?\/?$/.exec(value.trim());
+  if (!match) return { slug: parseRepo(value) };
+  const slug = parseRepo(match[1]);
+  requireValue(match[1] === "https://github.com/" + slug, "url");
+  return { slug, number: Number(match[2]) };
+}
+
+function revision(row, plain = false) {
+  const sha = oid(row?.sha);
+  requireValue(Array.isArray(row.parents));
+  const parents = row.parents.map(p => oid(p?.sha));
+  requireValue(!parents.includes(sha) && new Set(parents).size === parents.length);
+  const item = plain ? row : row.commit;
+  const frame = {
+    sha, parent: parents[0] ?? null,
+    tree: oid(item?.tree?.sha), date: utcDay(item?.committer?.date),
+  };
+  return { frame, parents };
+}
+
+async function pullWindow(get, number, offset, expectedHead) {
+  const url = "/pulls/" + number;
+  const info = await get(url);
+  requireValue(info?.number === number && Number.isSafeInteger(info.commits) && info.commits > 0);
+  const head = oid(info.head?.sha), total = info.commits;
+  if (expectedHead !== undefined) requireValue(head === expectedHead, "changed");
+  requireValue(total <= 250, "longPull");
+  const entries = new Map();
+  for (let page = 1; entries.size < total; page++) {
+    const rows = await get(url + "/commits?per_page=100&page=" + page);
+    requireValue(Array.isArray(rows) && rows.length === Math.min(100, total - entries.size), "changed");
+    for (const row of rows) {
+      const entry = revision(row);
+      requireValue(!entries.has(entry.frame.sha), "changed");
+      entries.set(entry.frame.sha, entry);
+    }
+  }
+  // Commit dates can tie. The list can interleave both sides of a merge.
+  // Check membership first, then follow only the first parent for the replay.
+  const reachable = new Set(), queue = [head];
+  while (queue.length) {
+    const id = queue.pop();
+    if (reachable.has(id) || !entries.has(id)) continue;
+    reachable.add(id);
+    for (const parent of entries.get(id).parents) queue.push(parent);
+  }
+  requireValue(reachable.size === total, "changed");
+  const lineage = [], seen = new Set();
+  let cursor = head;
+  while (entries.has(cursor)) {
+    requireValue(!seen.has(cursor));
+    seen.add(cursor);
+    const entry = entries.get(cursor);
+    lineage.push(entry);
+    cursor = entry.frame.parent;
+  }
+  const depth = lineage.length;
+  requireValue(Number.isInteger(offset) && offset >= 0 && offset < depth && offset % PAGE_STEPS === 0, "changed");
+  const steps = lineage.slice(offset, offset + PAGE_STEPS).reverse();
+  const before = steps[0].frame.parent;
+  requireValue(before !== null, "noBase");
+  let baseline = entries.get(before)?.frame;
+  if (!baseline) {
+    baseline = revision(await get("/git/commits/" + before), true).frame;
+    requireValue(baseline.sha === before && !seen.has(baseline.parent));
+  }
+  const frames = [baseline, ...steps.map(s => s.frame)];
+  const merges = steps.flatMap((s, i) => s.parents.length > 1 ? [i + 1] : []);
+  return { frames, stop:"pull", pull:{ number, total, merges, head, offset, depth } };
+}
+
+/** Repository: list and up to 12 trees. Pull: at most 17 requests per window.
  * A gap is a shorter continuous exhibit, never an invented parent edge.
  */
 export async function collect(url, {
-  limit = 8, signal, previousLive, onProgress = () => {}, fetcher = globalThis.fetch,
+  limit = 8, offset = 0, expectedHead, signal, previousLive, onProgress = () => {}, fetcher = globalThis.fetch,
 } = {}) {
-  const slug = parseRepo(url);
+  const { slug, number } = parseTarget(url);
   requireValue(Number.isInteger(limit) && limit >= 3 && limit <= 12, "limit");
   const get = path => getJSON("https://api.github.com/repos/" + slug + path, fetcher, signal);
-  const { frames, stop } = firstParents(await get("/commits?per_page=100"), limit);
+  const window = number ? await pullWindow(get, number, offset, expectedHead)
+    : firstParents(await get("/commits?per_page=100"), limit);
+  const { frames } = window;
   const trees = new Map(), sizes = new Map();
   // Always refresh the commit chain. Reuse only matching live trees on it.
   if (previousLive?.slug === slug) {
@@ -184,5 +262,5 @@ export async function collect(url, {
     onProgress(++done, frames.length);
   }
   checkAbort(signal);
-  return { slug, frames, stop };
+  return { slug, ...window };
 }
