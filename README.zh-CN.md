@@ -1,12 +1,14 @@
-# RepoMuseum · 在 3D 代码城市回放 GitHub PR
+# RepoMuseum
 
-**首尾 Diff 会隐去中间历史。逐提交回放 GitHub PR，追踪中途消失文件的真实去向。**
+**逐提交回放 GitHub PR，找出首尾 diff 看不到的文件。** 有些路径只在中间几次提交里出现过。
 
-[English](README.md) · [打开在线 3D 展馆](https://zaki-zzz.github.io/RepoMuseum/?zh) · [跨窗口复原实验 (`windows.html`)](https://zaki-zzz.github.io/RepoMuseum/windows.html?zh) · [下载离线版 ZIP](https://github.com/zaki-zzz/RepoMuseum/releases)
+**[回放 Requests #6986](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=requests-pr-6986)** · [下载离线版 ZIP](https://github.com/zaki-zzz/RepoMuseum/releases) · [English](README.md)
 
-在 GitHub 上审阅 PR 时，`Files changed` 只对比起点和终点提交：中途新建又删掉的临时脚本、跨目录搬迁的文件、改过又恢复原样的代码都会从净差异里彻底消失。RepoMuseum 为每条路径分配固定地块，沿第一父链逐帧回放提交历史，并用紫色弧线把“消失路径”连向终点的同内容文件。
+4 次提交动了 **108 条路径**，首尾比较只显示 **65 条**。沿紫色弧线可以看到，消失路径的内容在别处逐字节重现。内容相同无法说明变更意图。
 
 [![紫色弧线连起 Requests #6986 中 req/ 下消失的路径和 pub/ 下的同内容文件](pull-preview.zh.png)](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=requests-pr-6986)
+
+[打开在线 3D 展馆](https://zaki-zzz.github.io/RepoMuseum/?zh) · [跨窗口复原实验 (`windows.html`)](https://zaki-zzz.github.io/RepoMuseum/windows.html?zh)
 
 ## 核心看点
 

@@ -1,12 +1,14 @@
 # RepoMuseum
 
-**Endpoint diffs hide intermediate history. Replay GitHub PRs commit-by-commit in 3D and trace vanished files to byte-identical survivors.**
+**Replay a GitHub pull request commit by commit.** Find files that appeared and disappeared between the two versions in the final diff.
 
-[简体中文](README.zh-CN.md) · [Open Live 3D Museum](https://zaki-zzz.github.io/RepoMuseum/?en) · [Cross-Window Reversion Explorer](https://zaki-zzz.github.io/RepoMuseum/windows.html?en) · [Download Offline Viewer](https://github.com/zaki-zzz/RepoMuseum/releases)
+**[Replay Requests #6986](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)** · [Download Offline Viewer](https://github.com/zaki-zzz/RepoMuseum/releases) · [简体中文](README.zh-CN.md)
 
-When you review a pull request on GitHub, the **Files changed** tab only compares the base commit against the final commit. Files created and deleted mid-PR, moved across directories, or edited and later reverted vanish from the net diff. RepoMuseum maps every file onto a fixed 3D city plot across first-parent commits so hidden churn and surviving content become immediately visible.
+Four commits touched **108 paths**. The final diff shows **65**. Follow a violet arc to see where the same bytes appear under a different name. A match alone cannot tell you why the file moved.
 
 [![Violet arc linking a vanished req/ path in Requests #6986 to its byte-identical survivor under pub/](pull-preview.png)](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)
+
+[Open Live 3D Museum](https://zaki-zzz.github.io/RepoMuseum/?en) · [Cross-Window Reversion Explorer](https://zaki-zzz.github.io/RepoMuseum/windows.html?en)
 
 ## Why RepoMuseum
 
